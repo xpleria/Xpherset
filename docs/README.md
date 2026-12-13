@@ -25,7 +25,7 @@ Higher tiers govern lower ones; planned tiers have no folder yet.
 | [30-crew-communication](30-crew-communication/00-crew-communication-index.md) | Message format, crew_send and addresses, turn-end hook, watchdogs, rules | yes |
 | [40-operations](40-operations/00-operations-index.md) | Safe restarts and safe-point check, hooks, scheduled jobs, approval modes, machine sharing | yes |
 | [50-cost-and-quota](50-cost-and-quota/00-cost-and-quota-index.md) | Context limits, prompt caching, usage windows, no-fallback rule, free-model lifecycle, free tiers | yes |
-| 60-skills | Catalogue of shipped skills, installing, keeping profile copies in sync | planned |
+| [60-skills](60-skills/00-skills-index.md) | Catalogue of shipped skills, installing, keeping profile copies in sync | yes |
 | [70-scripts](70-scripts/00-scripts-index.md) | One page per crew script; tests | yes |
 | [80-model-selection](80-model-selection/00-model-selection-index.md) | Provider-agnostic advice; local models (general guidance and lessons) | yes |
 | 85-model-constellations | Role-to-model tables, only after owner sign-off | planned |

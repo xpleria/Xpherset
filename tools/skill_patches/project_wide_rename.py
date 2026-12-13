@@ -1,0 +1,21 @@
+PATCHES = {
+    'project-wide-rename/SKILL.md': [
+        ('    related_skills: [simplify-code, requesting-code-review]\n', ''),
+        ('flat-vector plan', 'blue theme'),
+        ('flat vector vector', 'blue blue theme'),
+        ('ink, ink-on-paper', 'blue, blue-theme'),
+        ('PlanFlatVectorView', 'BlueThemeView'),
+        ('flatvector', 'bluetheme'),
+        ('"the line-drawn style"', '"the old theme"'),
+        ('"the ink style"', '"the new theme"'),
+        ('"a different ink style"', '"a different new theme"'),
+        ('test_the_line_drawn_style_shows_a_plan', 'test_the_old_theme_is_visible'),
+        ('a 12-line\n  edit reporting `+2866`', 'a small edit reporting thousands of changed lines'),
+        ('`bot:<next>`', '`prefix:<reserved-name>`'),
+        ('  --include="*.gd" --include="*.tscn" --include="*.md" --include="*.sh" .', '  .  # inventory all relevant file types; review binary and ignored files separately'),
+        ('**3. Move the file with `git mv`, not delete-and-add,** so history follows and the\n`.uid`/index sidecar moves with it:', '**3. Move tracked files with `git mv`.** For example, in Godot, move the `.uid` sidecar too only if it exists:'),
+        ('**A case-insensitive grep for the new name matches itself.** `BlueThemeView`\n  contains `bluetheme`, so a pattern for the old compound name reports the new\n  one. Verify survivors by reading them, not by trusting a zero count.', '**An old token may be part of the new name.** Searching for `Cache` also matches `CacheStore`. Inspect each hit to distinguish surviving old uses from the new identifier.'),
+        ('  whatever line endings that script produced. When a repo has\n  `core.autocrlf=true` *and* `.gitattributes` with `eol=lf`, the worktree copy is\n  CRLF while the blob is LF: normalise one way and every line differs, or split\n  on `\'\\n\'` while the file still holds `\'\\r\\n\'` and the line count doubles. Both\n  read as thousands of insertions.', '  whatever line endings that script produced. Check effective index and worktree endings with `git ls-files --eol`; an explicit `eol=lf` does not imply a CRLF checkout.'),
+        ('SPAN', '- **`write_file` may refuse a file you just read in full.**', '  cp "$TMPDIR/new.md" path/to/file.md\n  ```', '- **Respect overwrite guards.** Use a targeted patch or obtain a complete read before replacing a file. Never copy over or delete a target to bypass a refusal.\n'),
+    ],
+}

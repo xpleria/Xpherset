@@ -13,7 +13,7 @@ Complete (settled documentation in [docs/](docs/README.md)):
 - Development: repository layout, sanitise and gate, versioning, public-release review, information classification.
 
 In progress:
-- **Skills** (`docs/60-skills`, planned): sanitised copies of the owner's own skills follow once the skill list is confirmed. None are shipped yet.
+- **Skills**: 18 sanitised copies of the owner's own skills in [skills/](skills/README.md), synced from a live setup by `tools/sync_skills.py`; documented in [docs/60-skills](docs/60-skills/00-skills-index.md).
 - **Model constellations**: four role-to-model tables exist as **drafts** in [agent-docs/02-forge/02-model-constellations](agent-docs/02-forge/02-model-constellations/00-model-constellations-index.md). They are proposals, not recommendations, and move to `docs/85-model-constellations` only after owner sign-off (open item: media-service plans and rights).
 
 The work lifecycle (forge topics, evidence pages, progress) lives in [agent-docs/](agent-docs/README.md).

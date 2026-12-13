@@ -4,7 +4,7 @@ classification: [ATTN-PUBLIC]
 
 - **Scope:** What did the public-release review find before the repository went public?
 - **Keywords:** public release, review, gate, history, squash, identifiers, licence
-- **Status:** forge: done (review recorded; visibility switch by the Chief of Staff after an independent check)
+- **Status:** forge: done (repository public since 2026-12-13)
 - **Updated:** 2026-12-13
 - **Sources:** [public-release review checklist](../../../docs/90-development/40-public-release-review.md); owner go to go public (2026-12-13).
 
@@ -24,6 +24,12 @@ Reviewed by the Orchestrator, item by item, against `docs/90-development/40-publ
 
 - Complete: setup, profiles and config, crew communication, operations, cost and quota, model selection, crew scripts, known pitfalls, development.
 - In progress, marked in the README: skills (waiting on the confirmed skill list) and the model-constellation tables (drafts in forge, labelled "Draft, not a recommendation"; open item: media-service plans and rights).
+
+## Release
+
+- **Public since 2026-12-13.** The repository was recreated with the owner's go: the old repository was deleted so that unreachable pre-squash commits could no longer be retrieved by SHA. The single commit was pushed to the new repository, and the Chief of Staff switched it to public after an independent check.
+- **Root commit:** `5c4bd03b3f3b2d33f7f1d4442ca87eb6c48936ef` (the only commit at release).
+- **Checks at release:** CI passed with the denylist secret: gate OK on 105 files; `history scan: 1 commits, 105 unique blobs, 0 findings, 0 accepted`. Old commit IDs return "not found".
 
 ## Before each public push (standing)
 

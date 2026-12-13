@@ -1,0 +1,12 @@
+# Replace these placeholders locally; never commit the actual map.
+[replace]
+'<REAL_VALUE>' = '<PLACEHOLDER>'
+
+[deny]
+example = '<PRIVATE_WORD>'
+
+# Used by tools/sync_crew.py: real bot or reviewer names found in the crew test files
+# -> neutral names that keep the tests passing. Required for the sync.
+[names]
+'<REAL_BOT_NAME>' = 'OrchestratorBot'
+'<REAL_REVIEWER_NAME>' = 'Reviewer'

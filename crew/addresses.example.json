@@ -1,0 +1,37 @@
+{
+  "_note": "Structure only; thread and channel values are placeholder tokens (real ones are numeric ID strings). Copy to addresses.json next to crew_send.py and replace every placeholder with real Discord IDs (as strings). Never commit the real file.",
+  "guild": "<GUILD_ID>",
+  "roles": {
+    "default": {"title": "Orchestrator", "name": "<ORCHESTRATOR_BOT_NAME>", "bot": "<ORCHESTRATOR_BOT_ID>"},
+    "lead-engineer": {"title": "Lead Engineer", "name": "<LEAD_ENGINEER_BOT_NAME>", "bot": "<LEAD_ENGINEER_BOT_ID>"},
+    "senior-developer": {"title": "Senior Developer", "name": "<SENIOR_DEVELOPER_BOT_NAME>", "bot": "<SENIOR_DEVELOPER_BOT_ID>"},
+    "researcher": {"title": "Researcher", "name": "<RESEARCHER_BOT_NAME>", "bot": "<RESEARCHER_BOT_ID>"},
+    "chief-of-staff": {"title": "Chief of Staff", "name": "<CHIEF_OF_STAFF_BOT_NAME>", "bot": "<CHIEF_OF_STAFF_BOT_ID>"}
+  },
+  "aliases": {
+    "orchestrator": "default",
+    "lead engineer": "lead-engineer",
+    "senior developer": "senior-developer",
+    "chief of staff": "chief-of-staff"
+  },
+  "projects": {
+    "<PROJECT_A>": {
+      "channel": "PROJECT_A_CHANNEL",
+      "threads": {
+        "default": "PROJECT_A_THREAD_ORCHESTRATOR",
+        "lead-engineer": "PROJECT_A_THREAD_LEAD_ENGINEER",
+        "senior-developer": "PROJECT_A_THREAD_SENIOR_DEVELOPER",
+        "researcher": "PROJECT_A_THREAD_RESEARCHER",
+        "chief-of-staff": "CHIEF_OF_STAFF_SHARED_THREAD"
+      }
+    },
+    "<PROJECT_B>": {
+      "channel": "PROJECT_B_CHANNEL",
+      "threads": {
+        "default": "PROJECT_B_THREAD_ORCHESTRATOR",
+        "senior-developer": "PROJECT_B_THREAD_SENIOR_DEVELOPER",
+        "chief-of-staff": "CHIEF_OF_STAFF_SHARED_THREAD"
+      }
+    }
+  }
+}

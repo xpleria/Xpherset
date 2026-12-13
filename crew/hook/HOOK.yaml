@@ -1,0 +1,5 @@
+name: crew-turn-end
+description: Notify the Orchestrator when this agent's turn in its project thread ends without a crew message to her.
+events:
+  - agent:start
+  - agent:end

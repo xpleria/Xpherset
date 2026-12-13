@@ -1,0 +1,13 @@
+.env
+*.env
+auth.json
+.ref/
+.hermes/
+.local/
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
+crew/tests/status-fixture-*/
+crew/tests/test-home-*/
+crew/tests/send-test-*/

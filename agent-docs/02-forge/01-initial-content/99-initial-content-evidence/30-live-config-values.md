@@ -1,0 +1,255 @@
+# Live config values (I2)
+
+classification: [ATTN-PUBLIC]
+
+- **Scope:** Which non-identifying configuration values does each live profile use?
+- **Keywords:** config values, compression, prompt caching, loop guard, busy input, delegation, profiles
+- **Status:** forge: active
+- **Updated:** 2026-12-13
+- **Sources:** whitelisted-key extraction from each profile's configuration by the Orchestrator, 2026-12-13. Only the keys listed were read out; identifiers, secrets and URLs were never printed. `<unset>` means the key is absent, so the Hermes default applies.
+
+## Profile: default
+- compression.enabled: True
+- compression.threshold: 0.5
+- compression.target_ratio: 0.2
+- compression.protect_first_n: 3
+- compression.protect_last_n: 20
+- compression.threshold_tokens: 200000
+- prompt_caching.cache_ttl: 1h
+- display.busy_input_mode: steer
+- display.streaming: True
+- discord.allow_bots: mentions
+- discord.require_mention: <unset>
+- gateway.bot_loop_guard.enabled: True
+- gateway.bot_loop_guard.max_hops: 40
+- gateway.bot_loop_guard.window_seconds: 300
+- gateway.bot_loop_guard.max_events: 20
+- gateway.bot_loop_guard.cooldown_seconds: 600
+- gateway.bot_loop_guard.bot_replies_expect_reply: True
+- tool_loop_guardrails.warnings_enabled: True
+- tool_loop_guardrails.hard_stop_enabled: False
+- agent.max_turns: 500
+- agent.reasoning_effort: medium
+- delegation.backend: model_map
+- memory.memory_char_limit: 2200
+- memory.user_char_limit: 1375
+- approvals.mode: <unset>
+- cron.catch_up_missed: True
+- sessions.retention_days: 90
+- terminal.backend: local
+- web.backend: exa
+- fallback_providers: <list of 0>
+- model.provider: anthropic
+- model.default: claude-opus-5-5
+- delegation.backends.model_map.options labels: ['Intern', 'Librarian', 'Engineer', 'Reviewer', 'Full-Stack Developer', 'Analyst', 'Ember']
+
+## Profile: chief-of-staff
+- compression.enabled: True
+- compression.threshold: 0.5
+- compression.target_ratio: 0.2
+- compression.protect_first_n: 3
+- compression.protect_last_n: 20
+- compression.threshold_tokens: 200000
+- prompt_caching.cache_ttl: 1h
+- display.busy_input_mode: steer
+- display.streaming: True
+- discord.allow_bots: mentions
+- discord.require_mention: False
+- gateway.bot_loop_guard.enabled: True
+- gateway.bot_loop_guard.max_hops: 20
+- gateway.bot_loop_guard.window_seconds: 300
+- gateway.bot_loop_guard.max_events: 20
+- gateway.bot_loop_guard.cooldown_seconds: 600
+- gateway.bot_loop_guard.bot_replies_expect_reply: True
+- tool_loop_guardrails.warnings_enabled: True
+- tool_loop_guardrails.hard_stop_enabled: False
+- agent.max_turns: 500
+- agent.reasoning_effort: medium
+- delegation.backend: model_map
+- memory.memory_char_limit: 2200
+- memory.user_char_limit: 1375
+- approvals.mode: <unset>
+- cron.catch_up_missed: True
+- sessions.retention_days: 90
+- terminal.backend: local
+- web.backend: exa
+- fallback_providers: <list of 0>
+- model.provider: anthropic
+- model.default: claude-opus-5-5
+- delegation.backends.model_map.options labels: ['Intern', 'Librarian', 'Engineer', 'Reviewer', 'Full-Stack Developer', 'Analyst', 'Ember']
+
+## Profile: junior-developer
+- compression.enabled: True
+- compression.threshold: 0.5
+- compression.target_ratio: 0.2
+- compression.protect_first_n: 3
+- compression.protect_last_n: 20
+- compression.threshold_tokens: 80000
+- prompt_caching.cache_ttl: 1h
+- display.busy_input_mode: steer
+- display.streaming: True
+- discord.allow_bots: mentions
+- discord.require_mention: True
+- gateway.bot_loop_guard.enabled: True
+- gateway.bot_loop_guard.max_hops: 40
+- gateway.bot_loop_guard.window_seconds: 300
+- gateway.bot_loop_guard.max_events: 20
+- gateway.bot_loop_guard.cooldown_seconds: 600
+- gateway.bot_loop_guard.bot_replies_expect_reply: True
+- tool_loop_guardrails.warnings_enabled: True
+- tool_loop_guardrails.hard_stop_enabled: False
+- agent.max_turns: 500
+- agent.reasoning_effort: medium
+- delegation.backend: model_map
+- memory.memory_char_limit: 2200
+- memory.user_char_limit: 1375
+- approvals.mode: <unset>
+- cron.catch_up_missed: True
+- sessions.retention_days: <unset>
+- terminal.backend: local
+- web.backend: exa
+- fallback_providers: <list of 0>
+- model.provider: anthropic
+- model.default: claude-haiku-5-5
+- delegation.backends.model_map.options labels: ['Intern', 'Librarian', 'Ember']
+
+## Profile: lead-engineer
+- compression.enabled: True
+- compression.threshold: 0.5
+- compression.target_ratio: 0.2
+- compression.protect_first_n: 3
+- compression.protect_last_n: 20
+- compression.threshold_tokens: 200000
+- prompt_caching.cache_ttl: 1h
+- display.busy_input_mode: steer
+- display.streaming: True
+- discord.allow_bots: mentions
+- discord.require_mention: True
+- gateway.bot_loop_guard.enabled: True
+- gateway.bot_loop_guard.max_hops: 40
+- gateway.bot_loop_guard.window_seconds: 300
+- gateway.bot_loop_guard.max_events: 20
+- gateway.bot_loop_guard.cooldown_seconds: 600
+- gateway.bot_loop_guard.bot_replies_expect_reply: True
+- tool_loop_guardrails.warnings_enabled: True
+- tool_loop_guardrails.hard_stop_enabled: False
+- agent.max_turns: 500
+- agent.reasoning_effort: medium
+- delegation.backend: model_map
+- memory.memory_char_limit: 2200
+- memory.user_char_limit: 1375
+- approvals.mode: <unset>
+- cron.catch_up_missed: True
+- sessions.retention_days: <unset>
+- terminal.backend: local
+- web.backend: exa
+- fallback_providers: <list of 0>
+- model.provider: anthropic
+- model.default: claude-opus-5-5
+- delegation.backends.model_map.options labels: ['Intern', 'Librarian', 'Engineer', 'Reviewer', 'Full-Stack Developer', 'Analyst', 'Ember']
+
+## Profile: researcher
+- compression.enabled: True
+- compression.threshold: 0.5
+- compression.target_ratio: 0.2
+- compression.protect_first_n: 3
+- compression.protect_last_n: 20
+- compression.threshold_tokens: 200000
+- prompt_caching.cache_ttl: <unset>
+- display.busy_input_mode: steer
+- display.streaming: True
+- discord.allow_bots: mentions
+- discord.require_mention: True
+- gateway.bot_loop_guard.enabled: True
+- gateway.bot_loop_guard.max_hops: 40
+- gateway.bot_loop_guard.window_seconds: 300
+- gateway.bot_loop_guard.max_events: 20
+- gateway.bot_loop_guard.cooldown_seconds: 600
+- gateway.bot_loop_guard.bot_replies_expect_reply: True
+- tool_loop_guardrails.warnings_enabled: True
+- tool_loop_guardrails.hard_stop_enabled: False
+- agent.max_turns: 500
+- agent.reasoning_effort: medium
+- delegation.backend: model_map
+- memory.memory_char_limit: 2200
+- memory.user_char_limit: 1375
+- approvals.mode: <unset>
+- cron.catch_up_missed: True
+- sessions.retention_days: <unset>
+- terminal.backend: local
+- web.backend: exa
+- fallback_providers: <list of 0>
+- model.provider: openai-codex
+- model.default: gpt-6.2-sol
+- delegation.backends.model_map.options labels: ['Librarian', 'Engineer', 'Ember']
+
+## Profile: senior-developer
+- compression.enabled: True
+- compression.threshold: 0.5
+- compression.target_ratio: 0.2
+- compression.protect_first_n: 3
+- compression.protect_last_n: 20
+- compression.threshold_tokens: 160000
+- prompt_caching.cache_ttl: 1h
+- display.busy_input_mode: steer
+- display.streaming: True
+- discord.allow_bots: mentions
+- discord.require_mention: True
+- gateway.bot_loop_guard.enabled: True
+- gateway.bot_loop_guard.max_hops: 40
+- gateway.bot_loop_guard.window_seconds: 300
+- gateway.bot_loop_guard.max_events: 20
+- gateway.bot_loop_guard.cooldown_seconds: 600
+- gateway.bot_loop_guard.bot_replies_expect_reply: True
+- tool_loop_guardrails.warnings_enabled: True
+- tool_loop_guardrails.hard_stop_enabled: False
+- agent.max_turns: 500
+- agent.reasoning_effort: medium
+- delegation.backend: model_map
+- memory.memory_char_limit: 2200
+- memory.user_char_limit: 1375
+- approvals.mode: <unset>
+- cron.catch_up_missed: True
+- sessions.retention_days: <unset>
+- terminal.backend: local
+- web.backend: exa
+- fallback_providers: <list of 0>
+- model.provider: anthropic
+- model.default: claude-sonnet-5-5
+- delegation.backends.model_map.options labels: ['Intern', 'Librarian', 'Engineer', 'Reviewer', 'Ember']
+
+## Profile: senior-expert
+- compression.enabled: True
+- compression.threshold: 0.5
+- compression.target_ratio: 0.2
+- compression.protect_first_n: 3
+- compression.protect_last_n: 20
+- compression.threshold_tokens: 150000
+- prompt_caching.cache_ttl: 1h
+- display.busy_input_mode: steer
+- display.streaming: True
+- discord.allow_bots: mentions
+- discord.require_mention: True
+- gateway.bot_loop_guard.enabled: True
+- gateway.bot_loop_guard.max_hops: 40
+- gateway.bot_loop_guard.window_seconds: 300
+- gateway.bot_loop_guard.max_events: 20
+- gateway.bot_loop_guard.cooldown_seconds: 600
+- gateway.bot_loop_guard.bot_replies_expect_reply: True
+- tool_loop_guardrails.warnings_enabled: True
+- tool_loop_guardrails.hard_stop_enabled: False
+- agent.max_turns: 500
+- agent.reasoning_effort: medium
+- delegation.backend: model_map
+- memory.memory_char_limit: 2200
+- memory.user_char_limit: 1375
+- approvals.mode: <unset>
+- cron.catch_up_missed: True
+- sessions.retention_days: <unset>
+- terminal.backend: local
+- web.backend: exa
+- fallback_providers: <list of 0>
+- model.provider: anthropic
+- model.default: claude-fable-5-2
+- delegation.backends.model_map.options labels: ['Intern', 'Librarian', 'Engineer', 'Reviewer', 'Full-Stack Developer', 'Ember']
+

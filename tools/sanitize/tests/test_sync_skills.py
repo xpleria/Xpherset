@@ -51,6 +51,12 @@ class ClassificationTests(unittest.TestCase):
 
 
 class ConfigTests(unittest.TestCase):
+    def test_hub_skill_replaces_legacy_skill(self):
+        shipped = {entry[0] for entry in sync.SKILLS}
+        self.assertIn('docs-hub-alignment-migration', shipped)
+        self.assertNotIn('legacy-app-documentation', shipped)
+        self.assertIn('legacy-app-documentation', sync.FLAGGED)
+
     def test_patch_keys_belong_to_shipped_skills_and_are_unique(self):
         patches = sync.load_patches()
         shipped = {entry[0] for entry in sync.SKILLS}

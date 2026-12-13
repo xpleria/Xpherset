@@ -51,11 +51,11 @@ SKILLS = [
     ('proven-techniques-first', 'researcher', 'software-development', 'software-development'),
     ('codebase-assessment', 'default', 'software-development', 'software-development'),
     ('semver-release-prep', 'senior-developer', 'software-development', 'software-development'),
-    ('legacy-app-documentation', 'researcher', '', 'software-development'),
+    ('docs-hub-alignment-migration', 'default', 'software-development', 'software-development'),
 ]
 # Skills left out after the human read: name -> reason (docs/60-skills lists the same).
 FLAGGED = {
-    'docs-hub-alignment-migration': "procedure assumes the owner's private knowledge hub and its templates, which are not shipped",
+    'legacy-app-documentation': 'owner decision 2026-12-13: not shipped',
     'legacy-site-replacement': "prescribes one site's schema, admin panel, hosting and approval workflow; a generic rewrite is a separate task",
 }
 # Single files left out of otherwise shipped skills: '<skill>/<file>' -> reason.
@@ -65,7 +65,6 @@ EXCLUDED_FILES = {
     'orchestrated-handoff-completion/references/raster-to-svg-icon.md': 'geometry and asset pipeline of one emblem',
     'orchestrated-handoff-completion/references/web-ui-redesign-implementation.md': 'one game UI redesign and its local test rig',
     'agent-docs-progress-notes/references/ci4-staged-development.md': "one rewrite's legacy API, database, content model and FTP deployment",
-    'legacy-app-documentation/references/ci4-pending-implementation-workflow.md': 'implementation log of one private project',
     'codebase-assessment/references/external-source-adapter-inventory.md': 'private migration details recur throughout',
 }
 

@@ -11,7 +11,7 @@ their configuration, inter-agent (crew) communication, how crew roles and models
 the skills and scripts in use, for two variants (Hermes + Discord, and Hermes only). It ships
 sanitised copies of those skills and scripts. Harness-agnostic crew practice lives in
 [agent-knowledge-hub](https://github.com/xpleria/agent-knowledge-hub); Xpherset links to it and
-never copies it. The repository is private now and will be **public**: hard constraints below.
+never copies it. The repository is public (since 2026-12-13): hard constraints below.
 
 ## Public-repo rules (never break)
 

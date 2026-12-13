@@ -25,7 +25,7 @@ Last verified on Hermes v1.0.2 (2026-12-13).
 | `design-before-implementation` | software-development | 6 | default | Writing a design set before redesigning a system. |
 | `design-decision-intake` | software-development | 3 | default | Turning owner design input into decisions. |
 | `git-push-and-verify` | software-development | 5 | default | Committing, pushing and recovering a rejected push. |
-| `legacy-app-documentation` | software-development | 5 | researcher | Documenting a live, hand-deployed legacy app. |
+| `docs-hub-alignment-migration` | software-development | 3 | default | Bootstrapping or aligning documentation to the public hub. |
 | `orchestrated-handoff-completion` | software-development | 3 | default | Orchestrating project work through subagents. |
 | `orchestrator-roadmap-planning` | software-development | 1 | default | Planning a multi-release roadmap. |
 | `owner-idea-capture` | software-development | 2 | default | Capturing owner feature ideas into a grouped document. |
@@ -39,12 +39,12 @@ Every `SKILL.md` and Markdown file carries `classification: [ATTN-PUBLIC]` (adde
 
 ## Not shipped
 
-Two requested skills were left out after the human read, because a generic version needs separate rewriting work rather than patching:
+Two requested skills are left out:
 
-- `docs-hub-alignment-migration`: its procedure assumes a private knowledge hub and templates that are not shipped.
+- `legacy-app-documentation`: owner decision 2026-12-13: not shipped.
 - `legacy-site-replacement`: it prescribes one site's data schema, admin panel, hosting and approval workflow.
 
-Skills that link to either name carry plain text instead of a link.
+Skills that refer to these names use plain text instead of links.
 
 ## Files left out of shipped skills
 
@@ -55,7 +55,7 @@ Skills that link to either name carry plain text instead of a link.
 | `orchestrated-handoff-completion/references/raster-to-svg-icon.md` | Geometry and asset pipeline of one emblem. |
 | `orchestrated-handoff-completion/references/web-ui-redesign-implementation.md` | One UI redesign and its local test rig. |
 | `agent-docs-progress-notes/references/ci4-staged-development.md` | One rewrite's legacy API, database, content model and deployment. |
-| `legacy-app-documentation/references/ci4-pending-implementation-workflow.md` | Implementation log of one private project. |
+| `docs-hub-alignment-migration/references/delegation-and-dirty-tree-lessons.md` | Mostly one private project's history and tooling restrictions; portable lessons are in the main skill. |
 | `codebase-assessment/references/external-source-adapter-inventory.md` | Private migration details recur throughout. |
 | `codebase-assessment/references/dotnet-async-migration-traps.md`, `dotnet-modernity-checklist.md` | Standalone .NET references; technology-specific (owner decision 2026-12-13). Inline .NET and Godot examples in the general skills stay. |
 | `git-push-and-verify/scripts/pipeline-status.sh` | Credential handling and success reporting need a redesign. |
@@ -65,7 +65,7 @@ Where `SKILL.md` text pointed at an omitted file, the sync replaces it with a st
 
 ## Where other live copies differ
 
-The live setup keeps a copy of most skills in the default profile and in each role profile. On 2026-12-13 the copies of 8 shipped skills were identical or single (list below) and those of the other 10 had diverged. The shipped copy is not merged with the others; this list records what the other copies contain that the shipped copy does not, for a separate reconciliation by the owner. Counts are distinct file sets with line endings ignored.
+The live setup keeps copies of most skills in the default profile and in role profiles. The table records the comparison made on 2026-12-13 for the skills listed; the shipped copy is not merged with the others. Counts are distinct file sets with line endings ignored. The newly shipped `docs-hub-alignment-migration` uses the default copy; other copies have not been compared for this update.
 
 | Skill | Versions | Other copies |
 | --- | --- | --- |
@@ -80,6 +80,6 @@ The live setup keeps a copy of most skills in the default profile and in each ro
 | `proven-techniques-first` | 5 | The default and chief-of-staff copies add benchmarking an unproven idea against alternatives with matched frames and metrics (this can conflict with the shipped research-only scope). The lead-engineer copy adds measuring engine overhead during sliced work and considering merged representations. The senior-developer copy adds profiling stages before choosing experiments, keeping rejected slow variants, escalating a measured performance floor and judging whole-cycle medians. |
 | `codebase-assessment` | 2 | Older; lacks two asynchronous ordering and concurrency traps; nothing missing. |
 
-Identical or single copies: `chief-of-staff-office` (one copy), `semver-release-prep` (one copy), `design-decision-intake`, `technical-plan-review`, `design-before-implementation`, `safe-code-revert`, `project-wide-rename`, `legacy-app-documentation`.
+Identical or single copies among the previously compared shipped skills: `chief-of-staff-office` (one copy), `semver-release-prep` (one copy), `design-decision-intake`, `technical-plan-review`, `design-before-implementation`, `safe-code-revert`, `project-wide-rename`.
 
 Roles above are the live profile names. An older copy is not automatically wrong; some carry newer-looking rules that were later dropped on purpose (to verify with the owner).

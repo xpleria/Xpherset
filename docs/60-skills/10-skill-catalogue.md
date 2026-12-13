@@ -20,7 +20,7 @@ Last verified on Hermes v1.0.2 (2026-12-13).
 | `chief-of-staff-office` | productivity | 4 | chief-of-staff | Coordinating projects and shared resources. |
 | `reading-sources-for-model-docs` | research | 1 | researcher | Sourcing documentation values: fetch, read, mark each. |
 | `agent-docs-progress-notes` | software-development | 9 | default | Documenting work in a project's work-lifecycle folder. |
-| `codebase-assessment` | software-development | 15 | default | Auditing a codebase or migration diff for defects and debt. |
+| `codebase-assessment` | software-development | 13 | default | Auditing a codebase or migration diff for defects and debt. |
 | `derived-spec-documentation` | software-development | 3 | senior-developer | Authoring derived docs while preserving source authority. |
 | `design-before-implementation` | software-development | 6 | default | Writing a design set before redesigning a system. |
 | `design-decision-intake` | software-development | 3 | default | Turning owner design input into decisions. |
@@ -57,6 +57,7 @@ Skills that link to either name carry plain text instead of a link.
 | `agent-docs-progress-notes/references/ci4-staged-development.md` | One rewrite's legacy API, database, content model and deployment. |
 | `legacy-app-documentation/references/ci4-pending-implementation-workflow.md` | Implementation log of one private project. |
 | `codebase-assessment/references/external-source-adapter-inventory.md` | Private migration details recur throughout. |
+| `codebase-assessment/references/dotnet-async-migration-traps.md`, `dotnet-modernity-checklist.md` | Standalone .NET references; technology-specific (owner decision 2026-12-13). Inline .NET and Godot examples in the general skills stay. |
 | `git-push-and-verify/scripts/pipeline-status.sh` | Credential handling and success reporting need a redesign. |
 | `chief-of-staff-office/scripts/` (six helpers: `complexity.py`, `machine_procs.ps1`, `open_work.py`, `proc_owner.ps1`, `scan_projects.py`, `session_threads.py`) | Tied to one machine and one workspace layout. |
 

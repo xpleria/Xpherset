@@ -2,6 +2,10 @@
 
 PATCHES = {
     'codebase-assessment/SKILL.md': [
+        ('RE', r'\n\nFor \.NET async/sync migrations specifically, read\s+`references/dotnet-async-migration-traps\.md` before forming findings[^\n]*\n[^\n]*\n', '\n', 1),
+        ('RE', r' The mechanism-level recipes for the recurring async-migration defects are in\s+`references/dotnet-async-migration-traps\.md`\.', '', 1),
+        ('RE', r'- `references/dotnet-modernity-checklist\.md`[^\n]*\n', '', 1),
+        ('RE', r'- `references/dotnet-async-migration-traps\.md`[^\n]*\n', '', 1),
         ('    related_skills: [codebase-inspection, requesting-code-review, systematic-debugging]\n', ''),
         ('SPAN', 'Not covered here: verifying', 'of the config file.',
          'When configuration is in audit scope, verify each relevant key with an authorized runtime probe; reading configuration alone is not evidence.'),
@@ -38,18 +42,6 @@ PATCHES = {
         ('AddComponentConfig<TSettings>', 'RegisterExampleSettings<TSettings>'),
         ('SPAN', 'A target-state plan routinely mixes initialization moments', 'and say which model the test covers.', 'Identify the actual lifecycle stages and dependencies in the target application. For example, a fictional host might register services, construct routes, then start workers. Verify when each input becomes available, how route conflicts are handled, whether disabled endpoints remain mapped, and who owns and disposes resources. Test readiness and deadlock risks for the chosen ownership model.'),
     ],
-    'codebase-assessment/references/dotnet-modernity-checklist.md': [
-        ('## Config System Design (<LIBRARY_A> Pattern)', '## Component-owned configuration'),
-        ('## Core vs Extension Package Split (<LIBRARY_A> Pattern)', '## Core and optional integration packages'),
-        ('| Any STSI (odd-numbered) release | ❌ Drop | Short support window; rarely adopted; costs a full extra build/pack |', '| STS release | Evaluate | Retain only if supported and justified by the consumer support policy |'),
-        ('SPAN', '**Enable in Directory.Packages.props (CPM):**', '```\n\n## Required Project Properties', '**Enable analyzers in central package management:** Query the package registry at audit time, choose exact compatible versions, and pin them in `Directory.Packages.props`.\n\n## Required Project Properties'),
-        ('Add<LIBRARY_A>NLog()', 'AddExampleNLog()'),
-        ('Add<LIBRARY_A>Serilog()', 'AddExampleSerilog()'),
-        ('SPAN', '**Core principle:** No fixed "dev-config"', 'provider. Decide the\n  host-tier vs module-tier bridge explicitly.', '**Fictional example:** Each component owns a configuration section. Validate and repair only the invalid section, preserve other sections, and explicitly control write access. Decide which provider owns configuration and how isolated providers obtain it.'),
-        ('SPAN', '**Package split:**', 'All vendor libraries (NLog, Serilog, YamlDotNet, Prometheus exporters, Topshelf, Newtonsoft.Json) live in extension packages.', '## Core and optional integration packages\n\nFor example, a small core package can expose configuration contracts while an optional adapter supplies a file format. Derive actual boundaries and dependencies from the target project; verify each package’s dependency graph.'),
-        ('**Delete legacy:** `build/` folder, `src/Directory.build.props`, `test/Directory.build.props`', '**Inspect build imports:** Remove only definitions proven obsolete after checking the actual import graph and obtaining authorization.'),
-        ('SPAN', '**Core (`Logging` package):**', '**Consumer chooses** via extension package — no logging framework forced in core.', 'For example, a fictional core may expose a logging abstraction while an optional sink adapter supplies the implementation. Verify actual dependencies and registration in the target project.'),
-    ],
     'codebase-assessment/references/change-validation-by-probe.md': [
         ('SPAN', '1. **State the claim as an assertion.**', 'assertion, you do not yet understand the defect well enough to report it.', '1. **Record the baseline**, including full status, staged and unstaged diffs, and untracked files. State each claim as an assertion; for example, a filtered export omits a fixture record.'),
         ('SPAN', '- **Prove the cleanup.**', 'report, not after.', '- **Prove the cleanup.** Compare the complete before-and-after receipt, including status, diffs, and untracked files, before reporting.'),
@@ -73,3 +65,8 @@ PATCHES['codebase-assessment/SKILL.md'].extend([
     ('   intent; `obj/project.assets.json` under `targets.<tfm>` states the outcome. Delete `obj/` first\n   so the read reflects the current props.', '   intent; `obj/project.assets.json` under `targets.<tfm>` states the outcome. Inspect freshly generated assets in the disposable checkout.'),
     ('5. **Count the artifacts the document claims.** For example, if it claims six packages but the build produces seven, report the discrepancy and verify the declared symbol format.', '5. **Count the artifacts the document claims.** Compare actual package counts and symbol formats against the declared inventory.'),
 ])
+
+EXCLUDE = {
+    'codebase-assessment/references/dotnet-async-migration-traps.md': 'Standalone .NET reference; technology-specific (owner decision 2026-12-13: keep inline examples, drop standalone technology references).',
+    'codebase-assessment/references/dotnet-modernity-checklist.md': 'Standalone .NET reference; technology-specific (owner decision 2026-12-13: keep inline examples, drop standalone technology references).',
+}

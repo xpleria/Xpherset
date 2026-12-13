@@ -180,10 +180,6 @@ so the user can judge it.
 subsystems have zero direct tests. Defects cluster exactly there, and that framing is what
 turns a list of bugs into a prioritized recommendation.
 
-For .NET async/sync migrations specifically, read
-`references/dotnet-async-migration-traps.md` before forming findings — the mechanical
-sweeps all pass on code that still has a deadlock and a silent no-op in it.
-
 ## Auditing a whole multi-phase modernization branch into `agent-docs`
 
 Use this when the ask is a complete modernization audit with findings written incrementally into a repository-local audit folder. This differs from a one-commit diff review: the scope is the entire branch against its phase plans, progress records, runtime source, test suite, packaging, and CI.
@@ -230,8 +226,7 @@ necessary", the deliverable is a fixed, re-verified tree — not a report. The o
    unverified claim wastes the edit and can introduce a defect.
 2. **Fix the shape, not the symptom.** A broken overload is deleted, not re-implemented to
    match its doc comment; a non-reentrant gate gets a reentrancy guard, not a warning in the
-   docs. The mechanism-level recipes for the recurring async-migration defects are in
-   `references/dotnet-async-migration-traps.md`.
+   docs.
 3. **Re-run the probe after the fix — red→green is the proof.** A fix without a green re-run
    is a hypothesis. Keep the before/after probe output. But note what red→green here does
    *not* prove, and step 4 is the one that closes the gap.
@@ -1105,10 +1100,8 @@ still tell *tried and reverted* from *decided*.
 - `references/completeness-gap-analysis.md` — "what is still to be done for a complete, polished product": layer split, reachability sweeps, dependency-ordered backlog, decisions-as-gates, harness traps
 - `references/subsystem-assessment-and-doc-set.md` — assessing one subsystem ("how does X work, what's wrong with it") and shipping the agent-docs note set: work order, note shape, Verified/Read/Render labelling, the measured "not wrong" section, Godot/GDScript probe recipe
 
-- `references/dotnet-modernity-checklist.md` — TFM decision rules, analyzer recommendations, CPM template
 - `references/architecture-patterns.md` — the traps in each modern pattern (DI/isolation, config, hosting, lifecycle, assembly loading, CLI) — read before writing or reviewing any target-state code sample
 - `references/report-template.md` — the four-table output format
 - `references/version-and-lifecycle-verification.md` — authoritative (live) .NET support + NuGet current-version verification
 - `references/change-validation-by-probe.md` — proving a suspected defect with a throwaway test instead of asserting it from reading
-- `references/dotnet-async-migration-traps.md` — semantic regressions that survive a clean sync→async sweep (reentrancy, no-op overloads, `Task.Run`-wrapped I/O, silent drain drops), each with its mechanism-level fix recipe
 - `references/plan-claim-validation.md` — re-executing a phase plan's gate rows: clean-tree rebuild, revert-to-prove, generated-asset probes, import-casing check

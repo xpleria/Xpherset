@@ -23,7 +23,7 @@ What the scripts do, for a reader who wants behaviour rather than code, is in [c
 | [50-hook-handler.md](50-hook-handler.md) | `crew/hook/handler.py`, `HOOK.yaml` | The turn-end hook. |
 | [60-install-crew-rules.md](60-install-crew-rules.md) | `crew/install_crew_rules.py` | Installs rules and hook into profiles. |
 | [80-tests.md](80-tests.md) | `crew/tests/run_all.py` | Runs the crew tests. |
-| [90-syncing.md](90-syncing.md) | `tools/sync_crew.py` | Refreshes `crew/` from the live copy. |
+| [90-syncing.md](90-syncing.md) | `tools/sync_crew.py`, `tools/sync_skills.py` | Refreshes `crew/` and `skills/` from the live copy. |
 
 Setup of the profiles and bots the scripts rely on: [multi-profile crew](../10-setup/40-multi-profile-crew.md). Without Discord none of the scripts work: [Hermes only](../10-setup/20-hermes-only.md).
 

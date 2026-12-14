@@ -29,7 +29,7 @@ A shared copy does not receive upstream improvements to a bundled skill, because
 - **Size budget:** a `SKILL.md` stays at about 400 lines; detail goes into `references/`. Hermes's `skill_manage` only limits a `SKILL.md` to 100,000 characters (characters, not lines) (see [how Hermes learns](30-how-hermes-learns.md)), so the budget is a house rule.
 - **Monthly consolidation:** once a month a person reviews the library for overlap and drift and merges it. The curator's own LLM consolidation, `curator.consolidate`, stays off (its default in v1.0.2 is `False`).
 - **Verification lines:** a skill that depends on a tool carries a line such as "last verified: `<tool>` `<version>` `<date>`", so a reader can judge its age. Hermes does not check skill content against reality.
-- **Drift and growth report (planned):** a nightly report is to list skills that differ between the shared folder and any profile-local copy, and skills whose size has grown past the budget. It is this setup's own job, not part of Hermes, and is not yet confirmed running.
+- **Drift and growth report:** a nightly scheduled script (no LLM) lists shared skills over the size budget, skills that grew, new skills and profile-local copies that shadow a shared one, and commits any uncommitted edits in the shared folder as a nightly snapshot. It is this setup's own job, not part of Hermes (tested in this setup, first run 2026-12-14).
 - **Reversibility:** the shared folder is a local git repository, so any committed state can be restored. The Hermes ledger records successful `skill_manage` changes, including those to shared skills, on a best-effort basis, and not direct file edits; git covers both once the changes are committed.
 
 ## Setting it up

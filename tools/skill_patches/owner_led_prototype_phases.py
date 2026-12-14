@@ -6,7 +6,7 @@ PATCHES['owner-led-prototype-phases/SKILL.md'] = [
 ]
 PATCHES['owner-led-prototype-phases/references/delegated-stage-implementation.md'] = [
     # Anchor written as a pattern so this file carries no drive path itself.
-    ('RE', r'\(`<HOME>/Desk/\.\.\.` for\n  `[A-Z]:/Desk/\.\.\.`\)', '(`<HOME>/<repo path>` for\n  `<drive>:/<repo path>`)', 1),
+    ('RE', r'\(`<HOME>/[^`]+` for\n  `[A-Z]:/[^`]+`\)', '(`<HOME>/<repo path>` for\n  `<drive>:/<repo path>`)', 1),
 ]
 # Keep the general remediation order; the engine test-runner lessons after it are a standalone
 # technology-specific block (owner policy: not shipped).

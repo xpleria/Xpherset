@@ -10,7 +10,7 @@ classification: [ATTN-PUBLIC]
 
 Last verified: Hermes v1.0.2, re-sync from the merged shared library, 2026-12-14.
 
-This folder holds **sanitised copies** of 30 skills from a live Hermes setup, grouped by category (`autonomous-ai-agents/`, `productivity/`, `research/`, `software-development/`). The live skills stay canonical. Nothing here is edited by hand: `tools/sync_skills.py` regenerates every file, so a manual edit is overwritten on the next sync.
+This folder holds **sanitised copies** of 32 skills from a live Hermes setup, grouped by category (`autonomous-ai-agents/`, `productivity/`, `research/`, `software-development/`). The live skills stay canonical. Nothing here is edited by hand: `tools/sync_skills.py` regenerates every file, so a manual edit is overwritten on the next sync.
 
 Each skill is a folder with a `SKILL.md` and optional `references/`, `templates/` and `scripts/`. Copy a folder into `<HERMES_HOME>/skills/<category>/` (or a profile's `skills/` folder) to use it.
 

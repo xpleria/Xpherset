@@ -9,7 +9,7 @@ platforms: [windows, linux, macos]
 metadata:
   hermes:
     tags: [documentation, migration, orchestration, agent-docs, hub]
-    related_skills: [agent-docs-progress-notes, derived-spec-documentation, git-push-and-verify]
+    related_skills: [agent-docs-progress-notes, derived-spec-documentation, git-push-and-verify, forge-topic-landing-handoff, docs-new-project-bootstrap]
 ---
 
 # Docs hub-alignment migration (orchestrated)
@@ -117,3 +117,8 @@ required publication approval.
   citations, status vocabulary, sign-off references and index contents after each run.
 - Report environmental test failures and the checks actually performed. A protected-file
   denial is a blocker, not permission to retry through another route.
+
+## Related skills
+
+- Landing, tracking or handing off a forge topic (including the owner's uncommitted work): load skill `forge-topic-landing-handoff`.
+- Initializing docs for a brand-new project: load skill `docs-new-project-bootstrap`.

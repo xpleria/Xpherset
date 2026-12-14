@@ -14,3 +14,13 @@ PATCHES = {
 EXCLUDE = {
     'docs-hub-alignment-migration/references/alignment-pitfalls.md': 'covered by the portable rewrite of SKILL.md (Classification and pitfalls)',
 }
+
+# Pointers to the shipped split-off parts (owner decision 2026-12-14).
+PATCHES['docs-hub-alignment-migration/SKILL.md'] += [
+    ('related_skills: [agent-docs-progress-notes, derived-spec-documentation, git-push-and-verify]',
+     'related_skills: [agent-docs-progress-notes, derived-spec-documentation, git-push-and-verify, forge-topic-landing-handoff, docs-new-project-bootstrap]'),
+    ('denial is a blocker, not permission to retry through another route.',
+     'denial is a blocker, not permission to retry through another route.\n\n## Related skills\n\n'
+     '- Landing, tracking or handing off a forge topic (including the owner\'s uncommitted work): load skill `forge-topic-landing-handoff`.\n'
+     '- Initializing docs for a brand-new project: load skill `docs-new-project-bootstrap`.'),
+]

@@ -10,7 +10,7 @@ classification: [ATTN-PUBLIC]
 
 Last verified: re-sync after the library consolidation, Hermes v1.0.2, 2026-12-14.
 
-## Shipped skills (30)
+## Shipped skills (32)
 
 "Source" is where the shipped copy comes from: the shared skill library where it holds the skill, otherwise the live profile named (the profile is the only one that has it). File counts include `SKILL.md`, references, templates and scripts. The library is described in the [shared skill library](20-shared-skill-library.md) page.
 
@@ -34,11 +34,13 @@ Last verified: re-sync after the library consolidation, Hermes v1.0.2, 2026-12-1
 | `git-ci-verification` | software-development | 3 | shared library | Verifying CI after a push. |
 | `git-push-and-verify` | software-development | 4 | shared library | Committing and pushing; reading back the remote ref. |
 | `git-push-rejected-auth` | software-development | 3 | shared library | Recovering a rejected push or an auth/identity failure. |
+| `forge-topic-landing-handoff` | software-development | 1 | shared library | Landing, tracking or handing off a forge topic. |
 | `git-remote-setup-migration` | software-development | 1 | shared library | Joining a remote with commits, or moving hosts. |
 | `implementation-progress-check` | software-development | 4 | shared library | Measuring how far along an in-flight feature is. |
 | `orchestrated-handoff-completion` | software-development | 3 | shared library | Orchestrating project work through subagents. |
 | `orchestrator-roadmap-planning` | software-development | 1 | shared library | Planning a multi-release roadmap. |
 | `owner-idea-capture` | software-development | 2 | shared library | Capturing owner feature ideas into a grouped document. |
+| `owner-led-prototype-phases` | software-development | 5 | shared library | Steering a prototype in scoped, owner-reviewed phases. |
 | `plan-and-fix-verification` | software-development | 6 | shared library | Verifying a reported fix or phase against its plan. |
 | `project-wide-rename` | software-development | 1 | shared library | Renaming an identifier across code, UI and docs. |
 | `proven-techniques-first` | software-development | 2 | shared library | Surveying proven techniques before optimising. |
@@ -60,7 +62,6 @@ Parts split off in the library consolidation of 2026-12-14 that do not ship:
 
 - Technology- and project-specific parts (game engines, one engine's web export and tests, one .NET library's build and release): owner decision 2026-12-14, never shipped here.
 - `crew-orchestrator`: its text is specific to this installation (message tooling, threads, schedules); the portable `agent-crew` text covers orchestration in general form.
-- `forge-topic-landing-handoff` and `owner-led-prototype-phases`: general, but no shipped skill points to them; they can be added later.
 
 Skills that refer to these names use plain text instead of links, or the pointer is removed.
 
@@ -73,13 +74,15 @@ Skills that refer to these names use plain text instead of links, or the pointer
 | `orchestrated-handoff-completion/references/raster-to-svg-icon.md` | Geometry and asset pipeline of one emblem. |
 | `orchestrated-handoff-completion/references/web-ui-redesign-implementation.md` | One UI redesign and its local test rig. |
 | `agent-docs-progress-notes/references/ci4-staged-development.md` | One rewrite's legacy API, database, content model and deployment. |
-| `forge-topic-landing-handoff/references/delegation-and-dirty-tree-lessons.md` (skill not shipped) | Mostly one private project's history and tooling restrictions; portable lessons are in the main skill. |
+| `forge-topic-landing-handoff/references/delegation-and-dirty-tree-lessons.md` | Mostly one private project's history and tooling restrictions; portable lessons are in the main skill. |
 | `spec-conformance-audit/references/external-source-adapter-inventory.md` | Private migration details recur throughout. |
 | `codebase-assessment/references/dotnet-async-migration-traps.md`, `dotnet-modernity-checklist.md` | Standalone .NET references; technology-specific (owner decision 2026-12-13). Inline .NET and Godot examples in the general skills stay. |
 | `git-ci-verification/scripts/pipeline-status.sh` | Credential handling and success reporting need a redesign. |
 | `agent-crew/references/pitfalls.md`, `implementer-working-rules.md` | Installation-specific; the portable `agent-crew` text covers the general rules. |
 | `agent-crew/references/independent-drafts-and-send-types.md`, sections "Threads and projects" and "Crew messages" | Thread bindings, message-sender command line and hook paths of this installation. |
 | `git-push-and-verify/references/commit-hygiene.md` | One project's commit protocol, deploy variables and owner rules. |
+| `chief-of-staff-office/references/skill-library-maintenance.md` | Installation-specific: profile script paths, staging folders and helper scripts of this setup. |
+| `owner-led-prototype-phases/references/scope-bound-remediation-and-closeout.md`, engine test-runner section | Standalone technology-specific block; the general remediation and closeout order ships. |
 | `chief-of-staff-office/references/secrets-and-public-repos.md` | Installation-specific: profile script paths, crew bot placeholders, one repository's re-creation script and CI secret setup. Needs a rewrite as a generic procedure first. |
 | `chief-of-staff-office/scripts/` (six helpers: `complexity.py`, `machine_procs.ps1`, `open_work.py`, `proc_owner.ps1`, `scan_projects.py`, `session_threads.py`) | Tied to one machine and one workspace layout. |
 
@@ -88,6 +91,10 @@ Where `SKILL.md` text pointed at an omitted file, the sync removes the pointer o
 ## Library consolidation (2026-12-14)
 
 The shared library split 15 oversize skills into 41, each with a `SKILL.md` of at most 400 lines and references for depth. The shipped set follows it: `agent-docs-progress-notes`, `codebase-assessment`, `git-push-and-verify` and `docs-hub-alignment-migration` keep their names and their main task, and their split-off general parts ship as the twelve new skills above. The public-safety patches were moved with the text they apply to. Lessons that the consolidation moved into a new file keep the same public handling as before.
+
+`forge-topic-landing-handoff` and `owner-led-prototype-phases` were added on 2026-12-14 by owner decision; `docs-hub-alignment-migration` and `orchestrated-handoff-completion` now point to them.
+
+Keeping the copy current: the shipped set is re-synced in the monthly skill clean-up. The Chief of Staff keeps a log of crew-infrastructure changes; each month its open lines are carried into this repository, and the Chief of Staff audits the result.
 
 ## Merged library: what the sync changes
 

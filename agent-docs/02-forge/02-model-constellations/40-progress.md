@@ -5,7 +5,7 @@ classification: [ATTN-PUBLIC]
 - **Scope:** What is the state of the constellation tables and the next action?
 - **Keywords:** progress, constellations, sign-off
 - **Status:** forge: active
-- **Updated:** 2026-12-13
+- **Updated:** 2026-12-14
 - **Sources:** [constellation tables](10-constellation-tables.md).
 
 ## Verified done
@@ -29,4 +29,4 @@ classification: [ATTN-PUBLIC]
 ## Next actions
 
 1. Owner answer on Higgsfield and Tripo plans and rights (the D3 corrections are merged).
-2. On sign-off, the tables move to `docs/85-model-constellations/`, one page per constellation, each dated "last verified".
+2. The planned `docs/85-model-constellations/` tier was removed by owner decision (2026-12-14); it comes back only if needed. Until then the drafts stay here.

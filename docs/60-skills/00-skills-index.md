@@ -10,7 +10,7 @@ classification: [ATTN-PUBLIC]
 
 Last verified: Hermes v1.0.2 source, 2026-12-14.
 
-`skills/` ships sanitised copies of 30 skills. They are generated from a live Hermes setup and never edited by hand.
+`skills/` ships sanitised copies of 32 skills. They are generated from a live Hermes setup and never edited by hand.
 
 | Page | Content |
 | --- | --- |

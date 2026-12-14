@@ -71,6 +71,8 @@ SKILLS = [
     ('semver-release-prep', 'senior-developer', 'software-development', 'software-development'),
     ('docs-hub-alignment-migration', 'default', 'software-development', 'software-development'),
     ('docs-new-project-bootstrap', 'default', 'software-development', 'software-development'),
+    ('forge-topic-landing-handoff', 'default', 'software-development', 'software-development'),
+    ('owner-led-prototype-phases', 'default', 'software-development', 'software-development'),
 ]
 # Skills left out after the human read: name -> reason (docs/60-skills lists the same).
 FLAGGED = {

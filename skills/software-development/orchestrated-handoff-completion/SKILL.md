@@ -19,6 +19,7 @@ Class of task: the orchestrator analyses and delegates rather than implementing 
 - If design is reserved for the orchestrator, delegate implementation against the approved design and verify deliverables against their configured formats and acceptance criteria.
 - Capture lessons in the current repository’s documented lessons directory and format.
 - Make delegated low-stakes decisions and record them; obtain approval for actions outside the authorized scope.
+- When an owner steers a prototype in scoped phases, or a stage runs through parallel subagents on one checkout, load skill `owner-led-prototype-phases`.
 
 ## Readiness investigation (before an independent build-and-deploy run)
 

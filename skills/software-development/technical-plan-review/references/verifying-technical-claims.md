@@ -152,6 +152,24 @@ Checked against the sources above. Re-verify when the target framework budget mo
 | A test project may reference both VSTest and Microsoft.Testing.Platform packages | No — on the .NET 10 SDK the two are mutually exclusive and referencing both fails the build. xunit.v3 is MTP-based, so `Microsoft.NET.Test.Sdk`, `xunit.runner.visualstudio` and `coverlet.*` all come out |
 | `dotnet test --nologo` failing means the tests are broken | `--nologo` is VSTest-only; under MTP it reaches the test app, which exits before discovery and reports zero tests with no diagnostic. Drop the flag |
 
+## Read-only audit of versioned documentation
+
+1. Fetch the exact public page or resolve its commit, then compare it with the local text before using
+   local line numbers. Resolve the implementation with `git rev-parse <tag>^{commit}`. Use
+   `git grep -n -E '<symbol-or-setting>' <tag> -- <paths>` to locate evidence and
+   `git show <tag>:<path>` for context. Read the working-tree file for citations only after
+   `git diff <tag> -- <path>` confirms it matches. Do not equate public `main`, local `HEAD`, and a
+   product release tag.
+2. For each page line, split claims where the verdicts differ. For a setting, inspect the shipped
+   example, merged defaults, consumer fallback, and caller inputs; they can differ. For a guard,
+   trace the actor and action, the trigger, policy mapping, and final effect (allow, prompt, stage,
+   reject, or restore). Do not extrapolate a deletion guard to content writes, a prompt to a code
+   restriction, or a detection to a denial. Read the actual strings for claims about prompt wording.
+3. Record `page:line — verdict — correction or scope — source file:line`. Treat an untested live
+   configuration, pilot, or house job as not source-verifiable, not wrong by default. For negative
+   claims, name the paths examined and report what was not found there. Derive verdict counts from
+   the findings and validate coverage against the page lines and citation bounds against the tag.
+
 ## Documentary evidence vs a test
 
 A docs read is enough to correct a plan's *description* of framework behaviour, and it is the right

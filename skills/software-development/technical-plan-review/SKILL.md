@@ -121,6 +121,13 @@ Open what the objection names and read it. Confirm:
 - **API, package, and platform existence**, from an authoritative source rather than memory — see
   `references/verifying-technical-claims.md`.
 
+For a versioned documentation fact-check, pin both the page under review and the implementation.
+Split compound claims into separately cited verdicts. Trace policy from the actual caller through
+its final outcome; a default, prompt instruction, scanner finding or guard name alone does not
+establish what the caller enforces. Keep source-confirmed mechanisms separate from untested local
+behavior and house policy. In findings-only mode, write the audit to the requested artifact without
+editing the reviewed repositories. See `references/verifying-technical-claims.md`.
+
 For a large set, delegate the file reads to parallel subagents but require signatures and file paths
 in their reports, and treat a subagent summary as a claim to spot-check, not a fact.
 

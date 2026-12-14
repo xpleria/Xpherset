@@ -34,7 +34,7 @@ SKIP_SUFFIX = {'.pyc', '.pyo', '.log', '.env', '.pem', '.key', '.db', '.sqlite'}
 SKIP_NAMES = {'auth.json', 'config.yaml', '.env', '.DS_Store', 'MERGE-NOTES.md'}
 # Where the merged library lives, relative to the Hermes home. After the skills cutover this
 # becomes ('crew-skills',): a one-line change.
-LIBRARY_DEFAULT = ('crew', 'staging', 'crew-skills-merge', 'out')
+LIBRARY_DEFAULT = ('crew-skills',)
 
 # (name, source role, live category folder ('' = skills root), shipped category)
 # Source role = the profile whose copy is the most recently modified one; 'default' is the

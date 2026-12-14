@@ -1,0 +1,9 @@
+# Merge readiness and PR creation
+
+classification: [ATTN-PUBLIC]
+
+## Merge readiness and PR creation
+
+- Before pushing a feature branch, fetch its upstream and inspect the ahead/behind count and commit range; a push publishes every commit ahead, not just the latest task's commit. When asked whether a branch is ready to merge, verify the requested target ref exists (`git ls-remote --heads origin <target>`); if it does not, inspect `origin/HEAD` and the available remote heads, report the likely target, and never silently equate `master` with `main`. Compare target and source with `git rev-list --left-right --count <target>...<source>`, inspect the full `git diff --stat <target>...<source>` and commit range, then run `git merge-tree --write-tree <target> <source>` as a read-only conflict check. A clean merge-tree says nothing about scope acceptance: separately check documented gates, test evidence, and applicable CI. Report conflict status separately from semantic readiness; this check does not authorize a merge or PR.
+- When asked only to publish a review branch, stop after verifying the push; do not create, squash, merge, or approve a pull request unless the user explicitly asks. A URL printed by `git push` is only a creation link, not evidence a PR exists.
+- When explicitly asked to create a PR, identify the source branch, target branch, and full diff against the target; verify authenticated PR access before making PR-dependent commits/pushes when practical. Create the PR through the host's authenticated API or UI, then read it back and verify source, target, title, and open state. If authentication is unavailable, state that the branch is pushed but no PR was created; provide the creation URL and the exact credential setup needed, and do not claim completion. Never merge or approve unless separately requested.

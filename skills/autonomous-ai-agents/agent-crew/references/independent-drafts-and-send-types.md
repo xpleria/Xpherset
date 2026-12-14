@@ -28,3 +28,4 @@ may be delegated without revealing restricted material.
 Use the configured communication channel and its documented message types. A typical
 set is task, question, answer, report, blocker, status and acknowledgement. If using an
 optional local sender, follow its documented contract and verify delivery.
+

@@ -64,3 +64,37 @@ input to analyse, not the specification.
 - A reviewer may overwrite-refuse its own report path and write a `-corrected` file; read the file it
   names in its result.
 - Resolve conflicts between source wording and binding decisions in the register; preserve the binding direction and record the disposition.
+
+## Orchestrating a feature definition for a project with no code yet (merged from docs-hub-alignment-migration)
+
+The sections above are the generic order of work. The text below is the docs-hub flow variant for a project
+with no code yet, merged here from `docs-hub-alignment-migration`; the two cover the same topic and are kept side by side.
+
+### Defining features for a project with no code yet
+
+A commissioned feature definition (owner's feature list, technology-agnostic, extensible, branch + PR) passes
+the same gate as a migration: read-only analyses, one settled-decisions file, chained single-writer runs, a
+forge topic with proposed decisions applied as recommended. Sequence, placement rules and the extensibility
+mechanisms to draft: `references/feature-definition-orchestration.md`.
+
+### Orchestrating a technology-agnostic feature definition
+
+1. Read the owner brief, project docs and relevant hub lifecycle, delegation and owner
+   quotation practices. Run independent read-only analyses of the feature list and hub
+   alignment. Identify ambiguities, contradictions and proposed placement.
+2. Present decisions with context, options and recommendations. Record actual owner
+   answers in a shared decisions file; proposals and recommended defaults remain
+   unaccepted until the owner explicitly accepts them.
+3. Assign one writer per tree at a time. Establish conventions and a forge topic before
+   drafting pages in dependency order. Keep the owner source intact and trace each item
+   to the draft; do not invent owner-provided values or acceptance.
+4. Review mechanical conformance and semantic fidelity independently. Verify findings
+   against their cited sources, correct confirmed issues, and record their disposition.
+   The orchestrator handles protected files after required approval.
+5. On explicit acceptance, plan the transition to accepted docs, map proposed to permanent
+   decisions and update citations. Verify indexes, links, status and sign-off references.
+   Commit, push or open a review request only when separately authorized.
+
+For extensible requirements, identify stable feature identifiers, settings and defaults,
+constraints, extension points, dependencies, visibility and examples. Label hypothetical
+values as proposals. Verify that new features can be added without violating invariants.

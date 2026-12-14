@@ -2,7 +2,7 @@
 classification: [ATTN-PUBLIC]
 name: agent-crew
 description: "Use when coordinating an agent crew. Delegate and verify."
-version: 1.3.0
+version: 1.3.2
 metadata:
   hermes:
     tags: [crew, orchestrator, implementers, roles, delegation, discord, bots, inter-agent]

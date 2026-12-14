@@ -119,3 +119,18 @@ phase of work. When the second phase arrives:
 - **A baseline defect reading as a requirement.** For each `current/` defect file, confirm both the
   scope note is present *and* the decisions log names the trap concretely, with the example a future
   reader would actually misread.
+
+## Design document template (proven structure)
+
+A useful design document structure:
+
+1. **Current State (Verified)** — measured inventory of what exists
+2. **Target Vision** — from plan/owner direction, with boundary section
+3. **Design Decisions Required** — options with recommendation marked
+4. **Proposed Implementation** — code-level detail, helper functions, integration point
+5. **Acceptance Checks** — from plan, with verification method
+6. **Open Questions** — for owner, prioritized by what they unblock
+7. **Next Step (Recommendation)** — smallest prototype that exercises full state matrix
+8. **Boundary** — explicit out-of-scope list
+
+This structure lets the owner approve/reject specific decisions without reading implementation code.

@@ -1,189 +1,453 @@
-"""Generalise progress-note guidance for the public copy."""
+"""Named patches for the public copy of skill `agent-docs-progress-notes`.
 
-S = 'agent-docs-progress-notes/'
-PATCHES = {
- S + 'SKILL.md': [
-  ('related_skills: [godot-game-engine, codebase-assessment, architecture-decision-records]', 'related_skills: [codebase-assessment]'),
-  ('SPAN', 'The owner requires an **active-lore file', 'does not list it yet.', 'Where the lifecycle is adopted, keep an active-lore file per topic. Record lessons as they arise and weave durable lessons into the relevant subject at checkpoints or on request. Mark woven items, and reconcile the remainder at closeout.'),
-  ('SPAN', 'The owner writes short requests', 'simple version they already had in mind.', 'Treat short requests as complete instructions. For example, a boundary indicator or a requested aspect ratio does not authorize unrelated features.'),
-  ('SPAN', 'Say the feature back in one sentence', 'sentence, not to add another layer.', 'State the feature in one sentence before coding; if feedback indicates a mismatch, revisit that instruction rather than adding another layer.'),
-  ('SPAN', 'The trigger for this is almost always', 'before it ends.', 'A request for documentation status may reveal an existing expectation. Treat a substantive implementation session as producing notes before it ends.'),
-  ('**Multi-phase library/app migrations** (<LIBRARY_A>, <PROJECT_C>)', '**Multi-phase migrations**'),
-  ('SPAN', 'scripts/lint_docs_lifecycle.py <repo>`. The same reference', 'treating a zero exit code as a clean result.', 'scripts/lint_docs_lifecycle.py <repo>`. The same reference documents the required empty-tier scaffold and expected lint exceptions; inspect findings rather than treating a zero exit code as a clean result.'),
-  ('RE', r'\*\*Deep analysis/debugging\*\* \(legacy layout, e.g. [^\n]+? before migration\)', '**Deep analysis/debugging** (legacy layout)', 1),
-  ('SPAN', 'If no sibling exists in the workspace, check', 'subfolders for open-ended analysis.', 'If no sibling exists in the workspace, consult a comparable migration in an approved repository. Conventions depend on project type; prefer flat layouts for phase-based work and subfolders for open-ended analysis.'),
-  ('SPAN', '**When the owner proposes a doc convention', 'owner can answer each in one line.', '**When reviewing a proposed convention, ground the answer in the repository.** Verify any claimed match with the existing docs tree, then recommend a resolution for each open point.'),
-  ('a broad eligibility sentence may not resolve a role-specific allowance or correctly advance a pass past an ineligible player.', 'check that the general eligibility rule and its exceptions produce the intended state transition.'),
-  ("Project-specific traps, the legacy API's own quirks and the current shape of the invariant:\n`references/ci4-staged-development.md`.\n\n", ''),
-  ('SPAN', 'A request to document a UI area "well organized', 'the unglamorous ones:', 'Use a navigable, retrieval-friendly hierarchy rather than one long file:'),
-  ('SPAN', '**A brief\'s own stated prohibition is a binding budget', 'adjudication, not at the end.', '**A brief’s stated constraints are binding.** Turn stylistic limits into measurable acceptance criteria and adjudicate dependent items accordingly.'),
-  ('SPAN', '### "Commit what\'s necessary', '**is**, not who wrote it:', '### Handling an authorized clean-tree request\n\nClassify each file before acting, preserve concurrent work, and obtain authorization before committing or removing another author’s work:'),
-  ('SPAN', 'Write the confirmations as a numbered list', 'acceptance. This distinction keeps a polished placeholder from being mistaken\nfor working functionality.', 'Write acceptance checks as observable actions and responses. For interactive features, change an input and verify the corresponding output. Label missing capabilities as non-functional shells and disable unavailable controls.'),
-  ('SPAN', 'The owner issues staging as its own instruction', 'reviewing a plan that is not yet in the record.', 'Staging and committing are separate actions; follow explicit instructions for each. Where repository policy requires documentation to be staged before implementation, treat that as a gate.\n\nTwo rules follow:\n\n- **Follow the repository’s staging policy.**'),
-  ('**An explicit "stage all changes" is the same override as "I need a clean tree".**', '**An explicit request to stage all changes covers the whole tree.**'),
-  ('## "Tests for all staged code" is an audit of the index, not of the suite', '## Audit coverage against the index, not just the suite'),
-  ('SPAN', 'The "if approved becomes D-0xx" line goes stale', 'the authority file\'s numbering becomes\nunciteable.', 'A proposed decision number can be taken before promotion, causing a collision.'),
-  ('SPAN', 'Record the correction where the stale claim lives', 'renumbering — a reader holding the older proposal needs to see why its number moved.', 'Record that the proposed ID was taken, assign the next free ID, and update affected references.'),
-  ('SPAN', 'When the owner explicitly defers a defect investigation', 'This preserves the evidence chain without promoting the deferral to a resolution.', 'If the owner defers an unresolved defect, record the reason, the deployed build fingerprint, and the condition for reopening. Keep the defect open and distinguish deferral from resolution.'),
-  ('SPAN', 'An owner correcting a proposal will often re-use', 'into the layer table, the field annotations, the omissions list, and the criteria.', 'When a ruling clarifies a boundary, distinguish the layer that describes an asset from the layer that renders it. Propagate the clarified boundary into affected tables, annotations, omissions and criteria.'),
-  ('SPAN', 'Neither route may normalise a file', 'the change was re-applied as an exact byte replacement.', 'Preserve repository line-ending rules: unexpected conversion can make a small edit appear to rewrite the whole file. Restore from the index if needed to preserve staged work, then apply an exact byte replacement.'),
-  ('When presenting an open decision to this owner', 'When presenting an open decision'),
-  ('## "Implement per your recommendations" turns every listed item into a change or a decision', '## Approved recommendations require a change or a decision for every item'),
-  ('SPAN', 'When the owner answers a list of open items with', 'item by item in the report.', 'When recommendations are approved, implement each item or record a reasoned deferral. Walk the list item by item in the report.'),
-  ('SPAN', '- **Flag the one item that is genuinely', 'cost lands on someone else.', '- **Escalate decisions reserved for the owner.** A general deferral authorization does not permit deciding consequential matters on another party’s behalf.'),
-  ('SPAN', 'Asked to verify the docs for staged work', 'staged tree here, are:', 'Verify each factual documentation claim against the code, including these common stale claims:'),
-  ('Named mechanism ("suppressing `is_running`")', 'Named mechanism'),
-  ('File/type of a resource ("a `.tres`, loaded onto the ColorRect")', 'File/type of a resource'),
-  ('A **defect or symptom claim** ("the render path calls `get_one`", "this class cannot be instantiated")', 'A **defect or symptom claim**'),
-  ('When asked to "finish any pending implementation/tests/docs" for a stage:', 'For a stage closeout request:'),
-  ('When asked "is the stage only waiting for my approval?" or "are agent-docs aligned?" right after a commit,', 'For an approval-status or documentation-alignment request after a commit,'),
-  ('SPAN', '**The scrim colour is a script resource', '`.tres` but assumed the StyleBox kind. Reason for the difference: ...', '**The implementation uses a different resource type.** The design anticipated another type. Reason for the difference: ...'),
-  ('SPAN', 'Each entry names the section it contradicts', 'the next reader re-trying it.', 'Each entry names the affected section, the actual mechanism, and why the original approach did not survive.'),
-  ('SPAN', '- **what is not there** — named concretely', '  `duration = 0` case, which is correct for this caller");', '- **what is not there** — identify the missing behavior concretely;\n- **what the current behavior therefore is** — explain its consequences;'),
-  ('SPAN', 'the test suite, and the deployed artefact. Asking revealed', 'which were visible from memory.', 'the test suite, and the deployed artefact. Verify each independently rather than relying on memory.'),
- ],
- S + 'references/design-set-review-cycles.md': [
-  ('SPAN', 'Two findings from one cycle', 'them the folder still contained the losing shape as current.', 'Record omitted principles and diagrams explicitly, and reconcile superseded versions.'),
-  ('SPAN', 'When a reviewer says they want the concrete artefact', 'not another table:', 'When a reviewer needs to see the model, provide contrasting worked examples in the real syntax:'),
-  ('SPAN', '**Verify the format\'s premise across the whole workspace', 'ships broken content.', '**Verify format claims across the relevant workspace.** Check actual usage and prefer formats with suitable validation where supported.'),
-  ('SPAN', 'When adopting an external model that redefines core terms', 'vs "spatial partition"), create a dedicated mapping document:', 'When adopting an external model that redefines core terms, create a dedicated mapping document:'),
- ],
- S + 'references/docs-lifecycle-convention.md': [
-  ('SPAN', 'The owner\'s standing layout for documentation', 'this file is the distilled rule set, complete enough to regenerate that prompt.', 'This file describes a self-contained documentation lifecycle for projects that adopt it.'),
-  ('the owner explicitly rejected byte-identical archiving here.', 'avoid byte-identical archiving here.'),
-  ('## Case A: bootstrap the required empty lifecycle tiers', '## Bootstrap the required empty lifecycle tiers'),
-  ('SPAN', 'When neither tree exists, §6 requires', 'when they have content.', 'When neither tree exists, create both root READMEs and the three agent-docs tier folders with indexes, even when empty. These required tiers are exceptions to the usual minimum; do not fabricate topics. Create docs tiers when they have content.'),
-  ('prompt-required exceptions', 'documented exceptions'),
-  ('The owner never authorises a doc move; he authorises commencement, accepts completion, defers,', 'The owner authorises commencement, accepts completion, defers,'),
-  ('SPAN', '   - §0 starting case + the finding that shapes everything', '     finished/overtaken, one live workstream).', '   - Summarize the actual starting state and the finding that shapes the migration.'),
-  ('SPAN', '   - Chat reply: what the inventory found', 'Save the proposal in the gitignored `.ref/` and deliver it as MEDIA.', '   - Summarize the inventory, sign-off groups, decisions and recommendations. Save and share the proposal through the approved handoff channel.'),
-  ('SPAN', '   - **A replaced design kept', 'pause condition ("until the migration completes"), so resumption needs no new ruling.', '   - **Replacement:** retain a superseded design only until its replacement is approved, and plan its removal.\n   - **Deferral:** record the reason and priority in the affected horizon index.\n   - **Accepted ADR with follow-up work:** record acceptance and track the follow-up separately without implying it is built.\n   - **Paused work:** record the commencement date and named resume condition.'),
-  ('SPAN', '   9. **Re-path code comments in two greps.**', '      ID ("open question D-004").', '   9. **Re-path code comments in two greps.** Search old paths first, then bare filenames, section references and reserved decision IDs. Use baseline commit references for deleted sources.'),
-  ('SPAN', '   - **Names must also be unique across the two trees**', '     lore side to its angle (`70-web-deploy-evidence-and-traps`).', '   - **Names must also be unique across overlapping topics in both trees.** Give related pages distinct, descriptive names.'),
-  ('SPAN', '   - **"Not yet built" in an ADR\'s Consequences is status.**', 'the build state lives in forge.', '   - **Implementation status belongs in forge, not an ADR’s Consequences.** Phrase commissioned work as a decision and track its implementation separately.'),
- ],
- S + 'references/multi-round-reviewer-handoff.md': [
-  ('SPAN', '4. **Rebuild the artefact after the last edit, every round.**', '   round\'s definition of done, not a courtesy.', '4. **Rebuild the artefact after the last edit in every round.** Verify the reviewer receives the current snapshot.'),
-  ('A summary asserting a quantity ("three traps", "revised five times, rounds 2-6")', 'A summary asserting a quantity'),
-  ('SPAN', 'A five-row table of five failures', '"only 2 of 5" when the probe never tested the family at all.', 'Derive counts from the enumerated cases. Attribute probe details to the correct summary and distinguish untested cases from failures.'),
-  ('is what lets a stale copy be reviewed for three rounds.', 'can lead to review of a stale copy.'),
- ],
- S + 'references/owner-backlog-intake.md': [
-  ('SPAN', 'Use this when the owner hands over', 'down in horizon", or later rules on items already parked there.', 'Use this when the owner supplies future work for the horizon or rules on items already parked there.'),
-  ('create a new topic only for a cluster with no home (e.g. table presentation and animation).', 'create a new topic only for a related cluster with no existing home.'),
-  ('SPAN', '   Before calling something a rules conflict', '   *state ownership* from *display placement* when the item mixes them.', '   Distinguish presentation from underlying state before calling something a rules conflict.'),
-  ('SPAN', '   - where each item went (topic + ID)', '     plain terms, with lettered answer options and a recommendation;', '   - where each item went (topic + ID), with a plain-language gloss, answer options and recommendation;'),
-  ('SPAN', '- A ruling that reverses the item', '  into a verbatim quote), and re-run the link checks.', '- If a ruling corrects, defers, or removes a concept, update the item and all dependent wording and links. Preserve approval and implementation as separate states. Re-read scripted edits and rerun link checks.'),
- ],
- S + 'references/root-doc-consolidation.md': [
-  ('SPAN', 'Trigger: the user asks to clean up', 'splitting them by whether the work they describe is finished.', 'Trigger: a request to consolidate root planning notes into agent-docs and classify their current status.'),
-  ('RE', r'\b[a-z]+-decoupling/', 'dependency-cleanup/', 2),
-  ('RE', r'cleanup-\d{4}-\d{2}/', 'misc-cleanup/', 1),
-  ('RE', r'20-[a-z]+-decoupling-plan\.md', '20-dependency-cleanup-plan.md', 1),
- ],
- S + 'references/surveying-existing-analysis.md': [
-  ("**Keep each document's own IDs** (`V-9`, `F-14`, `3.2`).", "**Keep each source document's own finding IDs or section numbers.**"),
- ],
- S + 'templates/lifecycle-migration-worker-brief.md': [
-  ('`<repo>/.ref/docs-lifecycle-structure-prompt.md` (all of it)', '`<convention-path>` (all of it)'),
-  ('`<repo>/.ref/docs-migration-proposal.md` §0–§5', '`<approved-proposal-path>`'),
- ],
-}
+Re-keyed after the shared-library consolidation (2026-12-14): entries follow the text they
+anchor on into whichever skill file now holds it. Order within a file is the application order.
+"""
+PATCHES = {'agent-docs-progress-notes/SKILL.md': [('related_skills: [godot-game-engine, codebase-assessment, '
+                                         'architecture-decision-records]',
+                                         'related_skills: [codebase-assessment]'),
+                                        ('SPAN',
+                                         'The owner requires an **active-lore file',
+                                         'does not list it yet.',
+                                         'Where the lifecycle is adopted, keep an active-lore file per '
+                                         'topic. Record lessons as they arise and weave durable lessons into '
+                                         'the relevant subject at checkpoints or on request. Mark woven '
+                                         'items, and reconcile the remainder at closeout.'),
+                                        ('SPAN',
+                                         'The owner writes short requests',
+                                         'simple version they already had in mind.',
+                                         'Treat short requests as complete instructions. For example, a '
+                                         'boundary indicator or a requested aspect ratio does not authorize '
+                                         'unrelated features.'),
+                                        ('SPAN',
+                                         'Say the feature back in one sentence',
+                                         'sentence, not to add another layer.',
+                                         'State the feature in one sentence before coding; if feedback '
+                                         'indicates a mismatch, revisit that instruction rather than adding '
+                                         'another layer.'),
+                                        ('SPAN',
+                                         'The trigger for this is almost always',
+                                         'before it ends.',
+                                         'A request for documentation status may reveal an existing '
+                                         'expectation. Treat a substantive implementation session as '
+                                         'producing notes before it ends.'),
+                                        ('SPAN',
+                                         'When the owner explicitly defers a defect investigation',
+                                         'This preserves the evidence chain without promoting the deferral '
+                                         'to a resolution.',
+                                         'If the owner defers an unresolved defect, record the reason, the '
+                                         'deployed build fingerprint, and the condition for reopening. Keep '
+                                         'the defect open and distinguish deferral from resolution.'),
+                                        ('## Every forge topic keeps an active lore\n'
+                                         '\n'
+                                         'Where the lifecycle is adopted, keep an active-lore file per '
+                                         'topic. Record lessons as they arise and weave durable lessons into '
+                                         'the relevant subject at checkpoints or on request. Mark woven '
+                                         'items, and reconcile the remainder at closeout.',
+                                         '## Active lore for adopted forge workflows\n'
+                                         '\n'
+                                         'Where the lifecycle is adopted, keep an active-lore file for each '
+                                         'active forge topic. Record lessons as they arise and weave durable '
+                                         'lessons into the relevant subject at checkpoints or on request. '
+                                         'Mark woven items, and reconcile the remainder at closeout.'),
+                                        ('Treat short requests as complete instructions. For example, a '
+                                         'boundary indicator or a requested aspect ratio does not authorize '
+                                         'unrelated features.',
+                                         'Treat short requests as complete instructions. For example, adding '
+                                         'a CSV export does not authorize changing the report layout.'),
+                                        ("Before proposing an abstraction, grep for the field's "
+                                         '**consumers**, not just its declaration. Two\n'
+                                         'renderers using entirely disjoint palettes while drawing identical '
+                                         'data turns a proposal from "add\n'
+                                         'this layer" into "this layer exists; here is the one dimension it '
+                                         'is missing" — a far stronger and\n'
+                                         'cheaper case. State that evidence explicitly; a reader cannot tell '
+                                         'which kind of proposal it is unless\n'
+                                         'you say.',
+                                         'Before proposing an abstraction, inspect its consumers. Fictional '
+                                         'CSV and PDF exporters may share input but implement different '
+                                         'transformations; common input is a reason to investigate, not '
+                                         'proof that a shared abstraction already exists. State the evidence '
+                                         'and any remaining gap.')],
+ 'agent-docs-progress-notes/references/commits-and-tracking.md': [('SPAN',
+                                                                   '### "Commit what\'s necessary',
+                                                                   '**is**, not who wrote it:',
+                                                                   '### Handling an authorized clean-tree '
+                                                                   'request\n'
+                                                                   '\n'
+                                                                   'Classify each file before acting, '
+                                                                   'preserve concurrent work, and obtain '
+                                                                   'authorization before committing or '
+                                                                   'removing another author’s work:'),
+                                                                  ('| The file is | Goes to | Because |\n'
+                                                                   '| --- | --- | --- |\n'
+                                                                   '| reasoning, measurements, a plan, a log '
+                                                                   '| **committed as found** | It is record, '
+                                                                   "not output. Deleting a colleague's "
+                                                                   'in-flight notes destroys the reasoning, '
+                                                                   'and the correction inside them is '
+                                                                   'usually the highest-value sentence in '
+                                                                   'the folder |\n'
+                                                                   '| regenerable output — screenshots, '
+                                                                   'captures, dumps | **`.gitignore`d** | '
+                                                                   'Nothing is lost; the tool that made it '
+                                                                   'is committed and cited |\n'
+                                                                   '| a scratch script | **committed if '
+                                                                   'cited by name in a doc that is being '
+                                                                   'committed; otherwise kept** | Deleting '
+                                                                   'it breaks a documented command |\n'
+                                                                   '\n'
+                                                                   'Read each file before deciding. A file '
+                                                                   'named `throwaway_*.gd` and '
+                                                                   'self-described\n'
+                                                                   'as "safe to delete" may still be the '
+                                                                   'only place a finding exists.\n'
+                                                                   '\n'
+                                                                   '**Commit their files as found — never '
+                                                                   'rewrite, tidy, or "fix" them into your\n'
+                                                                   'commit.** Their docs often state their '
+                                                                   'own standing ("do not edit this file", '
+                                                                   'or\n'
+                                                                   '"Points 2–6: not started"), and '
+                                                                   'normalising them inside your commit '
+                                                                   'destroys the\n'
+                                                                   'before-state that makes them useful. Use '
+                                                                   'your own notes to explain and '
+                                                                   'contextualise\n'
+                                                                   'them instead, in a file of your own, and '
+                                                                   'say in the commit message that the work '
+                                                                   'is\n'
+                                                                   '**mid-flight** so nobody reads a green '
+                                                                   'commit as finished work. Surface the '
+                                                                   'one\n'
+                                                                   'finding that would be lost with a '
+                                                                   'deleted scratch file — that is the '
+                                                                   'highest-value\n'
+                                                                   'sentence available at that moment.\n'
+                                                                   '\n'
+                                                                   '**Grep for who cites what before '
+                                                                   'deleting anything.** A plan that names a '
+                                                                   'script on\n'
+                                                                   'line 51 makes that script a dependency '
+                                                                   'of an instruction, not scratch. Same '
+                                                                   'rule\n'
+                                                                   'for credentials: confirm the secret file '
+                                                                   'is ignored (`git check-ignore -v '
+                                                                   '<path>`)\n'
+                                                                   'and unreachable by `git add` before '
+                                                                   'staging anything near it.',
+                                                                   'Classify notes, generated output and '
+                                                                   'scratch scripts before acting. Preserve '
+                                                                   'a collaborator’s draft as found and '
+                                                                   'request authorization before staging, '
+                                                                   'committing, changing or deleting it. For '
+                                                                   'example, a fictional draft may depend on '
+                                                                   'a scratch script: check references '
+                                                                   'before proposing its removal. Ensure '
+                                                                   'secrets are ignored and excluded from '
+                                                                   'staging.'),
+                                                                  ('## If the notes are the deliverable, '
+                                                                   'they must be tracked\n'
+                                                                   '\n'
+                                                                   'An untracked `agent-docs/` folder is '
+                                                                   'invisible to a clone: the next reader '
+                                                                   'gets the code\n'
+                                                                   'and none of the reasoning, which is the '
+                                                                   'entire reason the folder exists. When '
+                                                                   'the user\n'
+                                                                   'asked for the folder *as the working '
+                                                                   'surface* — a place to discuss with '
+                                                                   'agents, iterate,\n'
+                                                                   'and decide — it is part of the product, '
+                                                                   'so commit it.\n'
+                                                                   '\n'
+                                                                   'Two things to settle before staging it:\n'
+                                                                   '\n'
+                                                                   "- **Godot's `.import` sidecars are "
+                                                                   'editor cache, not source.** Images '
+                                                                   'referenced from a\n'
+                                                                   '  notes folder generate them; tracking '
+                                                                   'them commits an import cache that will '
+                                                                   'not match\n'
+                                                                   '  another machine. Ignore '
+                                                                   '`agent-docs/**/*.import` and keep the '
+                                                                   'images.\n'
+                                                                   "- **A concurrent author's note can "
+                                                                   'belong in the same commit if it is '
+                                                                   'compatible.** If it\n'
+                                                                   '  records *unresolved disagreement* '
+                                                                   'rather than overwriting your '
+                                                                   'conclusions, it is\n'
+                                                                   '  additive evidence and staging it is '
+                                                                   'fine. If it silently supersedes your '
+                                                                   'analysis, keep\n'
+                                                                   '  it untracked and say so in your report '
+                                                                   '— the author decides when it lands.',
+                                                                   '## Propose tracking deliverable notes\n'
+                                                                   '\n'
+                                                                   'Untracked deliverable notes are '
+                                                                   'invisible to a clone. Propose tracking '
+                                                                   'the relevant notes and excluding '
+                                                                   'regenerable cache, but do not stage or '
+                                                                   'commit deliverables or a collaborator’s '
+                                                                   'notes without authorization. Preserve '
+                                                                   'concurrent work and report unresolved '
+                                                                   'disagreements.'),
+                                                                  ('report unresolved disagreements.\n'
+                                                                   '- **Know whose branch',
+                                                                   'report unresolved disagreements.\n'
+                                                                   '\n'
+                                                                   '- **Know whose branch')],
+ 'agent-docs-progress-notes/references/ci4-staged-development.md': [('SPAN',
+                                                                     'Write the confirmations as a numbered '
+                                                                     'list',
+                                                                     'acceptance. This distinction keeps a '
+                                                                     'polished placeholder from being '
+                                                                     'mistaken\n'
+                                                                     'for working functionality.',
+                                                                     'Write acceptance checks as observable '
+                                                                     'actions and responses. For interactive '
+                                                                     'features, change an input and verify '
+                                                                     'the corresponding output. Label '
+                                                                     'missing capabilities as non-functional '
+                                                                     'shells and disable unavailable '
+                                                                     'controls.'),
+                                                                    ('SPAN',
+                                                                     'The owner issues staging as its own '
+                                                                     'instruction',
+                                                                     'reviewing a plan that is not yet in '
+                                                                     'the record.',
+                                                                     'Staging and committing are separate '
+                                                                     'actions; follow explicit instructions '
+                                                                     'for each. Where repository policy '
+                                                                     'requires documentation to be staged '
+                                                                     'before implementation, treat that as a '
+                                                                     'gate.\n'
+                                                                     '\n'
+                                                                     'Two rules follow:\n'
+                                                                     '\n'
+                                                                     '- **Follow the repository’s staging '
+                                                                     'policy.**'),
+                                                                    ('**An explicit "stage all changes" is '
+                                                                     'the same override as "I need a clean '
+                                                                     'tree".**',
+                                                                     '**An explicit request to stage all '
+                                                                     'changes covers the whole tree.**'),
+                                                                    ('## "Tests for all staged code" is an '
+                                                                     'audit of the index, not of the suite',
+                                                                     '## Audit coverage against the index, '
+                                                                     'not just the suite'),
+                                                                    ('## Ship a build you have not tested, '
+                                                                     'and say so in the deploy note',
+                                                                     '## Report verification gaps in an '
+                                                                     'authorized preview deployment'),
+                                                                    ("**Deploying a named revision's files "
+                                                                     'is a mirror, and a mirror of a broken '
+                                                                     'revision is worse than\n'
+                                                                     'a stale target.** When the ask is '
+                                                                     '"upload the files that changed on '
+                                                                     '`<branch>`", settle two things\n'
+                                                                     'separately: *which set* (the '
+                                                                     'deployable paths, not every changed '
+                                                                     'path) and *whose content* (the\n'
+                                                                     'working tree, or `git show '
+                                                                     '<ref>:<path>` for that revision). '
+                                                                     'Check that the revision you are about\n'
+                                                                     'to mirror can actually run — the '
+                                                                     'container/service wiring, the render '
+                                                                     'path — instead of assuming a\n'
+                                                                     'merged branch is a working one; if it '
+                                                                     'is provably broken, ship the tip of '
+                                                                     'the working branch\n'
+                                                                     'instead and say which content landed '
+                                                                     'and why.',
+                                                                     '**Deploy the requested revision, not '
+                                                                     'an unapproved substitute.** Identify '
+                                                                     'deployable paths and verify the '
+                                                                     'requested revision can run. If its '
+                                                                     'smoke check fails, report the failure '
+                                                                     'and obtain approval before deploying a '
+                                                                     'different revision.'),
+                                                                    ('Then verify by **reading the artefact '
+                                                                     'back** — a hash comparison of the '
+                                                                     'remote copy, a remote\n'
+                                                                     'directory listing, the live URL — '
+                                                                     "never the transfer's own success code. "
+                                                                     'Two rules come with the\n'
+                                                                     'target: a framework whose classes are '
+                                                                     'PSR-4-mapped resolves new files '
+                                                                     'without an autoloader\n'
+                                                                     'rebuild, so do not ship a dependency '
+                                                                     'tree generated for development '
+                                                                     '(test-runner references in an\n'
+                                                                     'autoload classmap make the target '
+                                                                     'fatal on every request), and never '
+                                                                     "ship the target's own\n"
+                                                                     'environment file.',
+                                                                     'Verify the deployed artefact by '
+                                                                     'reading it back, such as with a remote '
+                                                                     'hash and live check. Follow the '
+                                                                     'target’s production dependency build '
+                                                                     'and exclude local secrets and '
+                                                                     'environment files.'),
+                                                                    ('keeping it as "explicit intent" — a '
+                                                                     'duplicate registration carrying a '
+                                                                     'comment that asserts\n'
+                                                                     'ownership misleads the next reader '
+                                                                     "worse than the line's absence would, "
+                                                                     'and it violates the\n'
+                                                                     'one-writer rule the project already '
+                                                                     'holds. The usual cause is a framework '
+                                                                     'default you did not\n'
+                                                                     'know about: the host builder, the '
+                                                                     'container, the ORM already doing '
+                                                                     'exactly what you just wrote\n'
+                                                                     'a line for, where the real change was '
+                                                                     'removing whatever overrode it. The '
+                                                                     'probe costs one build\n'
+                                                                     'and is the only thing that tells the '
+                                                                     'two cases apart.',
+                                                                     'keeping it as explicit intent. Cite a '
+                                                                     'single-writer rule only if the project '
+                                                                     'actually has one. Framework defaults '
+                                                                     'can be the real mechanism; report the '
+                                                                     'verification effort actually '
+                                                                     'performed.')],
+ 'agent-docs-progress-notes/templates/lifecycle-migration-worker-brief.md': [('`<repo>/.ref/docs-lifecycle-structure-prompt.md` '
+                                                                              '(all of it)',
+                                                                              '`<convention-path>` (all of '
+                                                                              'it)'),
+                                                                             ('`<repo>/.ref/docs-migration-proposal.md` '
+                                                                              '§0–§5',
+                                                                              '`<approved-proposal-path>`'),
+                                                                             ('- the convention: '
+                                                                              '`<convention-path>` (all of '
+                                                                              'it);\n'
+                                                                              '- the approved proposal: '
+                                                                              '`<approved-proposal-path>`;\n'
+                                                                              '- `path-map.md` in this '
+                                                                              'folder (old path at '
+                                                                              '`<baseline-sha>` → new path).',
+                                                                              '- the bundled convention: '
+                                                                              '`../references/docs-lifecycle-convention.md`;\n'
+                                                                              '- the approved proposal '
+                                                                              'supplied by the lead: '
+                                                                              '`<approved-proposal-path>`;\n'
+                                                                              '- the generated path map '
+                                                                              'supplied by the lead: '
+                                                                              '`<path-map-path>`.'),
+                                                                             ('- Exact `Status` literals: '
+                                                                              'docs/ `current` (decision '
+                                                                              'records add their own '
+                                                                              'decision-status field);\n'
+                                                                              '  agent-docs `lore` | `forge: '
+                                                                              'active` | `forge: paused` | '
+                                                                              '`horizon: deferred` | '
+                                                                              '`horizon: idea`.',
+                                                                              '- Exact `Status` literals: '
+                                                                              'docs/ `current` (decision '
+                                                                              'records add their own '
+                                                                              'decision-status field);\n'
+                                                                              '  agent-docs `lore` | `forge: '
+                                                                              'active` | `forge: paused` | '
+                                                                              '`forge: blocked` | `horizon: '
+                                                                              'deferred` | `horizon: idea`.\n'
+                                                                              '- Tier indexes omit Sign-off; '
+                                                                              'omit Status where no '
+                                                                              'lifecycle state applies. '
+                                                                              'Consult the bundled '
+                                                                              'convention for details.'),
+                                                                             ('the bundled convention: '
+                                                                              '`../references/docs-lifecycle-convention.md`;',
+                                                                              'the convention at the exact '
+                                                                              'installed path supplied by '
+                                                                              'the lead: '
+                                                                              '`<convention-path>`, or the '
+                                                                              'attached convention;'),
+                                                                             ('- Mechanical renames and '
+                                                                              'decision splits are already '
+                                                                              'done (see path map). Old '
+                                                                              '`agent-docs/*`\n'
+                                                                              '  source folders still exist; '
+                                                                              'treat them as read-only.',
+                                                                              '- Mechanical renames and '
+                                                                              'decision splits may already '
+                                                                              'have moved old sources. Use '
+                                                                              'the recorded baseline and '
+                                                                              'path map to read originals; '
+                                                                              'treat remaining sources as '
+                                                                              'read-only.'),
+                                                                             ('- Run your own link check '
+                                                                              'early and again before your '
+                                                                              'final answer; a run cut off '
+                                                                              'by the\n'
+                                                                              '  iteration cap leaves '
+                                                                              'unverified last edits.',
+                                                                              '- Run the lead-supplied '
+                                                                              'checker using its supplied '
+                                                                              'path and invocation early and '
+                                                                              'after the last edit; '
+                                                                              'separately verify links '
+                                                                              'outside its documented '
+                                                                              'coverage.')],
+ 'agent-docs-progress-notes/scripts/lint_docs_lifecycle.py': [('"""Lint docs/ and agent-docs/ against the '
+                                                               'docs-lifecycle convention, and resolve every '
+                                                               'link.',
+                                                               '"""Lint docs/ and agent-docs/ against the '
+                                                               'docs-lifecycle convention.'),
+                                                              ('relative links and heading anchors resolve, '
+                                                               'no link from docs/ into agent-docs/.',
+                                                               'inline text links and heading anchors '
+                                                               'resolve; no link from docs/ into '
+                                                               'agent-docs/. Reference-style links and image '
+                                                               'paths are not checked.')],
+ 'agent-docs-progress-notes/references/staged-implementation-workflow.md': [('05-pending',
+                                                                             '<pending-dir>',
+                                                                             12),
+                                                                            ('feature/<pending-dir>-implementation',
+                                                                             'feature/<topic>'),
+                                                                            ('SPAN',
+                                                                             '# 3. Run verification:',
+                                                                             '# 4. Stage changes',
+                                                                             '# 3. Run the project’s lint, '
+                                                                             'tests, and migration checks.\n'
+                                                                             '\n'
+                                                                             '# 4. Stage changes'),
+                                                                            ('SPAN',
+                                                                             'A phase that has actually been '
+                                                                             'built',
+                                                                             'changes the status of the '
+                                                                             'documents that proposed it.',
+                                                                             'A built phase changes the '
+                                                                             'status of the documents that '
+                                                                             'proposed it, whether deployed '
+                                                                             'or awaiting commit '
+                                                                             'permission.'),
+                                                                            ('SPAN',
+                                                                             "3. **Record the owner's spoken "
+                                                                             'directions',
+                                                                             '   record.',
+                                                                             '3. **Record dated '
+                                                                             'instructions** about commit '
+                                                                             'permission and optional design '
+                                                                             'elements, distinguishing '
+                                                                             'instructions from decisions.'),
+                                                                            ('SPAN',
+                                                                             '## Origin',
+                                                                             '25 passing tests and clean '
+                                                                             'phplint at each gate.',
+                                                                             '')]}
+EXCLUDE = {'agent-docs-progress-notes/references/ci4-staged-development.md': "one rewrite's legacy API, database, "
+                                                                   'content model and FTP deployment'}
 
-# Second-round review: anchors use the staged output after the entries above.
-# Additional coherence fixes follow the second-round entries.
-PATCHES.setdefault(S + 'SKILL.md', []).extend([
-    ('## Every forge topic keeps an active lore\n\nWhere the lifecycle is adopted, keep an active-lore file per topic. Record lessons as they arise and weave durable lessons into the relevant subject at checkpoints or on request. Mark woven items, and reconcile the remainder at closeout.', '## Active lore for adopted forge workflows\n\nWhere the lifecycle is adopted, keep an active-lore file for each active forge topic. Record lessons as they arise and weave durable lessons into the relevant subject at checkpoints or on request. Mark woven items, and reconcile the remainder at closeout.'),
-    ('Treat short requests as complete instructions. For example, a boundary indicator or a requested aspect ratio does not authorize unrelated features.', 'Treat short requests as complete instructions. For example, adding a CSV export does not authorize changing the report layout.'),
-    ('When a repository uses `.ref/` as an owner/agent exchange area, treat it as private handoff storage, not as a documentation tier. Inspect `git status`, the root instruction file(s), `.gitignore`, and any existing `.ref/` contents before changing anything; preserve concurrent work and owner-supplied files. Organizing a handoff is not authorization to execute its contents.\n\nUse this order:\n\n1. If copying a handoff from a sibling repository, confirm the source file exists, copy it without editing, and compare source and destination byte-for-byte. Use explicit absolute paths when sibling repos are on different workspace branches/drives; a plausible relative path can silently point nowhere.\n2. Inventory existing `.ref/` files before organizing: distinguish current handoffs from historical material, preserve their contents, and group each related set in a descriptive folder with a local README stating contents, purpose, how long it is needed, and the deletion condition. Avoid loose root-level assets.\n3. Before moving files, search the repo and `.ref/` for path references; update stale relative links in companion handoff docs, but do not rewrite their status or conclusions. Treat prior proposals as context to re-verify, not as current approval or authority.\n4. Add a narrow ignore rule for `.ref/**` and unignore only `.ref/README.md`, preserving adjacent `.gitignore` sections. After any fuzzy/approximate patch, inspect the full diff and neighboring lines immediately; fuzzy matching can replace a nearby heading rather than the intended one.\n4. In the always-loaded repo instruction file, document `.ref` purpose, tracking boundary, folder/README expectations, and the rule to consult retention notes before using or deleting handoffs. Patch an existing instruction file in place; if none exists, add a concise project-specific one rather than replacing another agent file or inventing broad project policy.\n5. Verify with `git status --short --untracked-files=all` and `git check-ignore -v`: only the intended root README should be visible under `.ref/`, while handoff files and nested READMEs are ignored. Do not force-add ignored assets.', 'Use the repository’s configured handoff path and published tracking rules. For example, a fictional `.handoff/` directory can hold private exchanges. Inventory and preserve concurrent work; confirm copied files byte-for-byte, check inbound references before moves, document the purpose and retention rules, and verify tracking and ignore behavior. A handoff is not authorization to execute its contents.'),
-    ("- **Multi-phase migrations**:\n  flat `agent-docs/` with `Phase-Plan.md`, `Progress.md` (or `Progress-Phase-*.md`),\n  `Implementation-Plan.md` (temporary — deleted when `05-pending/` is empty),\n  `methodology.md` — no subfolders, no numeric prefixes.\n- **Lifecycle convention (the owner's standing layout where adopted):**", '- **Multi-phase migrations:** follow the existing layout. An optional migration plan is retired according to the repository’s closeout rules.\n- **Optional lifecycle convention, where documented and adopted:**'),
-    ('For game-rule conflicts or owner-directed rule additions, keep a dedicated `agent-docs/rule-inconsistencies/` folder rather than burying the issue in pacing prose. Give it a `README.md` index and a small, numbered file per issue. Each record states the owner direction, the exact current rule section (or its absence), why they conflict or what remains undefined, and the reconciliation needed; keep proposed/delayed work visibly distinct from settled rule text, and do not edit the authoritative rules unless asked. Link the issue from any normative design draft whose behavior depends on it. An absent rule requested by the owner belongs in the same ledger as a pending addition, clearly labelled as a gap rather than a contradiction. After an owner revises a rule, re-read every specific subsection and exception it interacts with: check that the general eligibility rule and its exceptions produce the intended state transition. Update the issue as resolved only when all affected paths agree; otherwise describe the precise residual ambiguity.', 'For specification conflicts or requested additions, use the project’s existing discrepancy ledger. Record the direction, affected authority, evidence, and unresolved reconciliation; distinguish proposed work from settled rules. Recheck interacting subsections and exceptions before marking a discrepancy resolved, and change authoritative rules only when authorized.'),
-    ('  If the work exists because a synchronous loop collapsed many events into one\n  frame, that sentence is the document.', '  For example, a retry job sent one notification twice; lead with that finding.'),
-    ('Three files, three questions, keeps each one readable:\n\n| File | Answers |\n| ---- | ------- |\n| `README.md` | What is the problem, what was decided, what is the shape of the solution |\n| `<verb>-log.md` | What happened in order — decisions, and **every problem hit** |\n| `open-defect-*.md` | The one thing that is broken, localised and evidenced |\n| `Implementation-Plan.md` | Staged plan with checkboxes — each stage ends at one visible owner-reviewable result; deployment/inspection is a gate, while staging and commits remain separate owner-authorized actions |\n| `Progress.md` | Verification log, completed items, next actions, known issues |', 'Three core records answer different questions:\n\n| Record | Answers |\n| --- | --- |\n| `README.md` | Problem, decisions and solution shape |\n| Build log | Chronology, decisions and problems encountered |\n| Defect write-up | Localized, evidenced open defect |\n\nAn implementation plan and progress tracker are optional when useful.'),
-    ('## The pending ledger: entries go as their work lands, the folder only when it is empty\n\nA ledger folder (`05-pending/`, a backlog tier, a pending list) holds the one thing a facts tree is not\nallowed to hold — work that is decided and **not** done. Its rule is what keeps it trustworthy: an\nentry is deleted the moment its work lands, and the **folder** is deleted only when it is empty.\n\n- **Check the boxes before trusting a deletion.** Read the folder\'s last revision before the delete\n  commit (`git show <parent-sha>:<path>`) and walk the items one by one. A plan file that declares the\n  leftovers "out of scope" is a justification for the deletion, not evidence they landed — and the\n  items it dropped are invisible afterwards except as dangling references.\n- **Restore it from the pre-deletion revision, and resolve the path against *that* commit.**\n  `git show <branch>:<path>` fails once the deletion is merged into the branch you are working from\n  (`fatal: path … exists on disk, but not in \'<branch>\'`), so name the commit before the deletion\n  (`<delete-commit>^`) rather than the branch.\n- **Prove the restore is byte-identical** by diffing against the source revision with the line endings\n  normalised (`tr -d \'\\r\'`), rather than reading it over. The other half of the same fix is that every\n  inbound `../<ledger>/…` reference resolves again — a live pointer into a folder that no longer exists\n  is the same finding, not a separate one.\n- **The boundary is the point of the folder.** Nowhere else in a facts tree may hold "not yet done",\n  so a page that mixes current state with outstanding work hands its second half to the ledger and\n  links to it. The usual offender is a plan-shaped page whose table ends in a "still needs / blocked\n  by" column; keeping that column duplicates the ledger and guarantees the two drift apart.\n- **Deleting the folder is itself a chore the ledger tracks**, so a future session re-checks the boxes\n  instead of repeating a deletion that removed outstanding work.\n- **Before starting work on a branch, confirm the ledger actually merged and read it where it lives on\n  the branch you are about to build on** (`git log --oneline <main> -- <ledger-dir>`, then read the\n  entries at those revisions). A ledger that never merged leaves the new branch blind to decided-but-\n  undone work — and a folder that is *absent* on main is the premature-deletion case above, not a\n  finished ledger.', '## Maintain the configured backlog ledger\n\nUse the project’s configured backlog location and lifecycle rules. Check each item against evidence before closing it. If the ledger is missing, inspect its history and references before deciding whether work was completed or the ledger was prematurely deleted. Restore only when authorized and compare raw bytes with the intended revision for byte identity; report a line-ending-normalized comparison separately as text equivalence. Repair affected links and avoid duplicating outstanding work across records.'),
-    ("A migration in flight usually has a legacy-source implementation and a new-store implementation behind\none interface, switched by a hand-edit in a service locator rather than by configuration. Treat that\nswitch as a **one-line change that must never become a rescue**:\n\n- **Land every interface change on both implementations, in the same commit**, and keep both\n  instantiable. A class that no longer satisfies its interface is a **fatal at instantiation**, not a\n  test failure, and a suite that mocks the interface never sees it. Guard it with a reflection test over\n  the whole class list (`assertFalse($reflection->isAbstract())`) plus a wiring test that resolves each\n  container key and asserts the expected class.\n- **Do not delete an implementation's method on the reasoning that the new path replaces it**, unless\n  the decision says exactly that and the owner has confirmed the switch is imminent — the removal ships\n  as a fatal on the day someone flips the line, and keeping it costs one map.\n- **Exercise the real class, not only its mock.** Add at least one test that feeds a payload shaped like\n  the live source through the real transformer/repository. For a render path, assert the negative:\n  mock the collaborator that must **not** be called so it fails, and render the page.\n- **A fixed mapping is knowledge, not data to fetch.** When old-system ids must resolve to new-system\n  ids, keep one table and use it in both directions, completed once from the source of record; do not\n  read the old system per request. Verify the rebuilt map against the project's own inventory\n  (per-term counts), not just against its own completeness.", 'A fictional migration may have local and remote settings providers behind one interface. Keep each required implementation compatible with interface changes, test each concrete provider with realistic inputs, and test the actual wiring for both selections. Do not remove an implementation before the approved migration permits it.\n\nFor a fictional inventory-code migration, maintain one mapping and reconcile its lookup results against independent inventory totals by category.'),
-    ('- **State known limits per file, not once in the index.** How many cases were\n  measured, which game state, what was not measured at all (invisible panels,\n  unforced control runs). This is what stops a later session generalising four data\n  points into "responsive across devices".', '- **State known limits per file.** For a fictional import test, list the file types, sample sizes and excluded inputs; do not generalize beyond what was tested.'),
-    ('**Measure before adjudicating.** An external diagnosis is a claim about the\nproduct, so it gets measured like one. Measurement frequently *sharpens* the\nbrief (a "looks detached" impression becomes a measured pixel gap) and\nfrequently *contradicts* it (an "occupancy problem" that turns out to be present\nin landscape too, which changes the sequencing the brief asked for). Say so\nplainly when the brief\'s premise is wrong, and give the number that shows it.', '**Measure before adjudicating.** For example, a claim that search is slow should be checked with representative queries and timings; report the measurements and whether they confirm or narrow the claim.'),
-    ('An analysis folder often states its own standing in the first lines — *"Nothing\nhere has been implemented. This folder is analysis"* — and that sentence is a\ncontract about the document, not a status line waiting to be updated. Editing it\nto mark items done destroys the thing that makes it useful: the *before* state,\nmeasured, against which the fix is judged. The next reader loses the ability to\ntell whether the analysis was right.', 'Treat a baseline report as a point-in-time record. Preserve its original findings and evidence rather than rewriting the past to claim later work; record subsequent status separately.'),
-    ('| The file is | Goes to | Because |\n| --- | --- | --- |\n| reasoning, measurements, a plan, a log | **committed as found** | It is record, not output. Deleting a colleague\'s in-flight notes destroys the reasoning, and the correction inside them is usually the highest-value sentence in the folder |\n| regenerable output — screenshots, captures, dumps | **`.gitignore`d** | Nothing is lost; the tool that made it is committed and cited |\n| a scratch script | **committed if cited by name in a doc that is being committed; otherwise kept** | Deleting it breaks a documented command |\n\nRead each file before deciding. A file named `throwaway_*.gd` and self-described\nas "safe to delete" may still be the only place a finding exists.\n\n**Commit their files as found — never rewrite, tidy, or "fix" them into your\ncommit.** Their docs often state their own standing ("do not edit this file", or\n"Points 2–6: not started"), and normalising them inside your commit destroys the\nbefore-state that makes them useful. Use your own notes to explain and contextualise\nthem instead, in a file of your own, and say in the commit message that the work is\n**mid-flight** so nobody reads a green commit as finished work. Surface the one\nfinding that would be lost with a deleted scratch file — that is the highest-value\nsentence available at that moment.\n\n**Grep for who cites what before deleting anything.** A plan that names a script on\nline 51 makes that script a dependency of an instruction, not scratch. Same rule\nfor credentials: confirm the secret file is ignored (`git check-ignore -v <path>`)\nand unreachable by `git add` before staging anything near it.', 'Classify notes, generated output and scratch scripts before acting. Preserve a collaborator’s draft as found and request authorization before staging, committing, changing or deleting it. For example, a fictional draft may depend on a scratch script: check references before proposing its removal. Ensure secrets are ignored and excluded from staging.'),
-    ("## If the notes are the deliverable, they must be tracked\n\nAn untracked `agent-docs/` folder is invisible to a clone: the next reader gets the code\nand none of the reasoning, which is the entire reason the folder exists. When the user\nasked for the folder *as the working surface* — a place to discuss with agents, iterate,\nand decide — it is part of the product, so commit it.\n\nTwo things to settle before staging it:\n\n- **Godot's `.import` sidecars are editor cache, not source.** Images referenced from a\n  notes folder generate them; tracking them commits an import cache that will not match\n  another machine. Ignore `agent-docs/**/*.import` and keep the images.\n- **A concurrent author's note can belong in the same commit if it is compatible.** If it\n  records *unresolved disagreement* rather than overwriting your conclusions, it is\n  additive evidence and staging it is fine. If it silently supersedes your analysis, keep\n  it untracked and say so in your report — the author decides when it lands.", '## Propose tracking deliverable notes\n\nUntracked deliverable notes are invisible to a clone. Propose tracking the relevant notes and excluding regenerable cache, but do not stage or commit deliverables or a collaborator’s notes without authorization. Preserve concurrent work and report unresolved disagreements.'),
-    ('## Ship a build you have not tested, and say so in the deploy note', '## Report verification gaps in an authorized preview deployment'),
-    ('**Deploying a named revision\'s files is a mirror, and a mirror of a broken revision is worse than\na stale target.** When the ask is "upload the files that changed on `<branch>`", settle two things\nseparately: *which set* (the deployable paths, not every changed path) and *whose content* (the\nworking tree, or `git show <ref>:<path>` for that revision). Check that the revision you are about\nto mirror can actually run — the container/service wiring, the render path — instead of assuming a\nmerged branch is a working one; if it is provably broken, ship the tip of the working branch\ninstead and say which content landed and why.', '**Deploy the requested revision, not an unapproved substitute.** Identify deployable paths and verify the requested revision can run. If its smoke check fails, report the failure and obtain approval before deploying a different revision.'),
-    ("Then verify by **reading the artefact back** — a hash comparison of the remote copy, a remote\ndirectory listing, the live URL — never the transfer's own success code. Two rules come with the\ntarget: a framework whose classes are PSR-4-mapped resolves new files without an autoloader\nrebuild, so do not ship a dependency tree generated for development (test-runner references in an\nautoload classmap make the target fatal on every request), and never ship the target's own\nenvironment file.", 'Verify the deployed artefact by reading it back, such as with a remote hash and live check. Follow the target’s production dependency build and exclude local secrets and environment files.'),
-    ('keeping it as "explicit intent" — a duplicate registration carrying a comment that asserts\nownership misleads the next reader worse than the line\'s absence would, and it violates the\none-writer rule the project already holds. The usual cause is a framework default you did not\nknow about: the host builder, the container, the ORM already doing exactly what you just wrote\na line for, where the real change was removing whatever overrode it. The probe costs one build\nand is the only thing that tells the two cases apart.', 'keeping it as explicit intent. Cite a single-writer rule only if the project actually has one. Framework defaults can be the real mechanism; report the verification effort actually performed.'),
-    ('- **Numbered files by dependency order** (01-core-principles.md → 09-separation-of-concerns.md)', '- **Numbered files by dependency order** (fictional example: `01-overview.md` → `02-interface.md`)'),
-    ("When a project's decision set (authority: `200-decisions.md`) must be reconciled against a new", 'When the project’s authoritative decision record must be reconciled against a new'),
-    ('- **A marker list is a claim about every entry.** Closing three of four and leaving the prose saying\n  "four items are closed" produces a document that contradicts itself one paragraph later.\n- **Check the summary sentence, not just the items.** The count and the framing ("two scope questions\n  remain") each need re-deriving; both were stale here while every individual entry was correct.', '- **Recompute summary counts and labels** from the current state of every item; check both the marker list and the framing.'),
-    ('A decisions file usually carries its own rule — *"a decision is only a decision once the owner says\nso."* That rule becomes binding the moment you are asked to record items the owner has **ratified as\nproposals but not ruled on**. Putting them in the authority file breaks it and lets a later session\ncite them as settled.', 'Only decisions accepted through the repository’s documented approval process belong in the permanent decision record. Keep unapproved proposals separate so they cannot be cited as settled.'),
-    ('**A proposed decision number can be taken before promotion, causing a collision. Check the free number against the decisions file at promotion time, not against the\nproposal, and **verify uniqueness afterwards** — duplicates are the tell:\n\n```bash\ngrep -o "^## D-[0-9][0-9]" 200-decisions.md | sort | uniq -d   # any output = collision\ngrep -c \'^## D-\' 200-decisions.md; grep -o \'^## D-[0-9][0-9]\' 200-decisions.md | sort -u | wc -l', '**A proposed decision number can be taken before promotion, causing a collision.** Check the next free number at promotion and verify uniqueness afterwards. Extract complete IDs according to the target ledger’s actual format before comparing duplicates; do not truncate IDs.'),
-    ('When a ruling clarifies a boundary, distinguish the layer that describes an asset from the layer that renders it. Propagate the clarified boundary into affected tables, annotations, omissions and criteria.\n\nThe generalisable form: **prefer descriptors over final values wherever the data must later be\nreinterpreted by conditions** (season, weather, time of day). A descriptor ("hue band", "tone") can be\nadjusted; a final value can only be overwritten, and per-condition overwriting is how a deferred feature\nturns into an unbounded special-case pile. The same reasoning argues for keeping a proposed schema\n**non-computable** — no expressions or formulas — so a future modifier can read a field and adjust it\nwithout evaluating arbitrary logic.', 'When a ruling clarifies a boundary, propagate it into affected documents. For a fictional notification, priority is a descriptor; color and emphasis are display treatments. Keep the descriptor distinct from its rendered value when consumers may interpret it differently.'),
-    ('Before proposing an abstraction, grep for the field\'s **consumers**, not just its declaration. Two\nrenderers using entirely disjoint palettes while drawing identical data turns a proposal from "add\nthis layer" into "this layer exists; here is the one dimension it is missing" — a far stronger and\ncheaper case. State that evidence explicitly; a reader cannot tell which kind of proposal it is unless\nyou say.', 'Before proposing an abstraction, inspect its consumers. Fictional CSV and PDF exporters may share input but implement different transformations; common input is a reason to investigate, not proof that a shared abstraction already exists. State the evidence and any remaining gap.'),
-    ('**When a whole-file rewrite is refused as stale** — a guard that fires even after a complete read,\nbecause an earlier partial or paginated read is remembered — do not keep re-reading; re-reading does\nnot clear the flag. Two routes do:\n\n- **Delete, then write** (`rm <target>` from the shell, then `write_file`). The guard keys on an\n  existing path whose current content this task has not read, so a path that does not exist is written\n  without complaint. This is the straightforward route for a whole-file rewrite, and the only one when\n  the file is being renamed anyway. Two caveats: a delete inside the repo needs an approval prompt and\n  can come back **blocked** mid-flow, and a blocked delete is not consent to reach the same outcome a\n  third way — at that point go back to section `patch`es on the parts you are actually changing, which\n  is the cheaper route for a file you wrote this session in any case; and the guard fires on files you\n  have fully read in this task too, so treat "stale" as a routing decision, not as evidence your copy is\n  wrong.\n- **Write to a scratch path and move it into place** (`write_file` to `$TMPDIR/<name>`, then `cp` over\n  the target). Prefer this when the destination\'s line endings or encoding are governed by the repo:\n  the scratch write happens outside those conventions, so it cannot disturb them.\n\nPreserve repository line-ending rules: unexpected conversion can make a small edit appear to rewrite the whole file. Restore from the index if needed to preserve staged work, then apply an exact byte replacement.', '**When a whole-file write is refused as stale**, do not bypass the safeguard by deleting, copying over or restoring the destination. Re-read and reconcile the current file, use a targeted patch, or stop for clarification. Preserve repository line endings and concurrent changes.'),
-    ('Rounds produce `plan.md` beside `plan-v1-`/`plan-r2-`/`plan-r3-superseded.md` and more than one\n`README.md`, and each superseded version is a coherent document recommending something later rounds\ndisproved — so opening the wrong one misleads the implementer rather than merely wasting time. Put a\nREAD FIRST block at the top of the current README naming the one file to hand over and what each\nsuperseded version wrongly recommends, and banner **every** superseded file including the superseded\nREADMEs; a stale `README-v2-superseded.md` is the most dangerous sibling because it matches a\nreader reaching for "the README". Keep the banner off the current file so the marker still means\nsomething. Expect that same pass to reveal the current README\'s own staleness — round counts, a\ndescription of the plan from several revisions back, files missing from its index.', 'In a fictional folder, `review-plan.md` is current and `review-plan-old.md` is superseded. Identify the current handoff in the README and banner every superseded file with its replacement and reason; check that the README’s counts and index are current.'),
-    ('- **Recon before implementing an item you recommended closing.** A recommendation carried over from\n  the previous session is a guess about code you have not re-read. The classic reversal: closing one\n  of these turns out to require inventing a contract (the "schema" it would serve is a hand-authored\n  embedded resource that has no equivalent for the new types), so the honest outcome is a deferral.', '- **Recheck before implementing.** For example, a fictional exporter may lack an agreed output format; document the evidence, affected consumer and conditions for resolving any deferral.'),
-    ('- **Deferrals must name their consumer.** "Wire contract with no defined format" is weak; "the\n  format\'s only authoring route is a resource that does not exist for these types" is a finding the\n  next session can act on.', '- **Deferrals must name their consumer** and explain the missing dependency and what would unblock it.'),
-    ("For a stage closeout request: (1) read the plan's acceptance paragraph for that stage and map every named path to a test — a required user path covered only in pieces gets one end-to-end test through the real screen's buttons; (2) grep the whole doc tree for stale status phrases (`remains incomplete`, `not separately captured`, `remains partial`, `not ready to close`) and fix each in place, keeping dated historical checkpoints but labelling them superseded; (3) record owner reviews by message id as owner evidence, distinct from automated and live-browser evidence; (4) if only tests/docs changed since the last verified deploy, do not redeploy — state that the live hash carries the same game code; (5) leave ground-truth wording drift as an explicit owner question, never edit it to match; (6) report stage status as implemented/tested/deployed with owner acceptance pending, and list what the next stage still owns.", 'For stage closeout, check each acceptance criterion against current implementation and evidence; reconcile stale status, distinguish owner review from test results, and compare current deployable inputs with the verified release. Report whether any production artifact changed and whether deployment or acceptance remains pending.'),
-    ("   - The plan's stage status line reflects follow-up work from the owner's review and names the one remaining gate.", '   - The plan reflects follow-up work and names all remaining gates.'),
-    ('4. **Answer** with the single blocking gate, and what the owner must check for it, first. List the backlog items (open rules questions, polish, deferred scenarios) separately as non-blocking.\n\nDelegate the doc fixes to one child that owns only `01-lore/**` and `02-forge/**`, and steer it with any fresh verification result (e.g. a runtime check) instead of editing the same files yourself.', '4. **Answer** with all remaining gates, their owners and evidence, separating non-blocking backlog. Delegate fixes only if useful, within the repository’s actual ownership boundaries.'),
-    ('The question means the user is about to rely on the result, so verify the three claims\nindependently rather than restating the session: the working tree state and recent commits,\nthe test suite, and the deployed artefact. Verify each independently rather than relying on memory.', 'Verify the applicable claims independently: worktree and commit state, tests, and deployment. Do not claim checks that were not relevant or performed.'),
-    ("Capture each required transient screen directly; for a visible countdown, capture elapsed timepoints\nso both its progression and expiry are evidenced. If hosted Browser Use cannot create a session, do\nnot stop at hashes or close the user's locked browser profile; when the project already has an isolated\nheadless Chromium/CDP harness, use it on the deployed URL, capture rendered state and runtime/console\nevidence plus a screenshot, inspect that image, and report the narrow scope it proves. Keep feature-flow and device checks\npending unless they were separately performed.", 'Capture each required transient state directly. For example, capture a fictional confirmation message while it is visible; if the normal browser is unavailable, an approved isolated browser may be used. Report only what was actually observed, and leave unperformed checks pending.'),
-])
-PATCHES.setdefault(S + 'references/design-set-review-cycles.md', []).extend([
-    ('## Tier layout that survived a full review cycle\n\nA design set under active owner review converged on this, and each prefix is a status a reader can act\non from the filename alone:', '## Fictional review tier layout\n\nFor example, a design set can use these prefixes as navigation hints. Explicit status and governing decisions override the filename:'),
-    ('The load-bearing move is that **the status is in the path, not in prose.** A session starting work\nreads filenames long before preambles, so a file numbered as a proposal must be a proposal.', 'Use prefixes for navigation, but consult the actual status and decision authority before treating a document as approved.'),
-    ("The single most valuable grep in a review cycle is for a field's **consumers** rather than its\ndeclaration. Two consumers of identical data using entirely separate vocabularies with zero shared\nconstants is proof that an abstraction is already partly implemented.\n\nThat reframes the whole proposal from *add this layer* to *this layer exists; name it and add the one\ndimension it lacks* — which is a much smaller, cheaper, more defensible ask, and it tells the reader\nthe new work is bounded.", 'Inspect consumers as well as declarations. For example, fictional CSV and PDF exporters may share input while differing in transformations. Shared input is evidence to investigate, not proof of an existing abstraction; describe what the code actually shows.'),
-    ('- Identify the one genuine exception where the old usage was ambiguous', '- Record every evidenced ambiguity, or explicitly state that none was found'),
-    ('- Progressive disclosure: numbered files by dependency order (01-core → 09-separation)', '- Progressive disclosure: a fictional reading order is `01-overview.md`, then `02-interface.md`'),
-    ('unwritten ones marked as not yet written — not filling them with sections you invented. Staged but\nuncommitted is the right state: the owner asked for the folder and its analysis, and committing is\ntheir call.', 'unwritten ones marked as not yet written — not filling them with invented sections. Report actual file state; stage or commit only if authorized.'),
-])
-PATCHES.setdefault(S + 'references/docs-lifecycle-convention.md', []).extend([
-    ('- The slug names the topic, never only the role (`20-pacing-plan.md`, not `20-plan.md`).', '- The slug names the topic, never only the role (fictional example: `20-dependency-cleanup-plan.md`, not `20-plan.md`).'),
-    ('  When content leaves a cited section (open questions out of `§16`), keep the heading as a\n  one-line stub pointing to the new home, so every `§N` citation still resolves. An ID whose', '  When content leaves a cited subsection, keep its heading as a one-line stub pointing to the new home, so its citations still resolve. An ID whose'),
-    ('2. **Phase 1 inventory (read-only):** for a large tree, fan out parallel subagents, one per\n   folder group of ~2–5k doc lines, each told to read the convention prompt, never edit the\n   repo, and write a uniform per-file JSON record (kind, state verified against code, owner\n   acceptance found, action, lore subject, lessons, docs facts, open items, inbound refs) plus a\n   short summary to a scratch dir. Give them a candidate lore-subject taxonomy so outputs merge.', '2. **Phase 1 inventory (read-only):** for a large tree, partition it among workers with disjoint scopes. Ask them to read this bundled convention, avoid repo edits, and produce uniform per-file records plus a scratch summary. Give them a candidate taxonomy and treat their reports as leads.'),
-    ('   - Sign-offs grouped S1 accept / S2 cancel / S3 defer / S4–5 forge, then numbered owner\n     decisions O1..On each with a recommendation, then a "claims I re-checked against HEAD"\n     table that also names which inventory claims were NOT re-checked and any that proved\n     overstated.', '   - Group sign-offs by disposition and assign IDs from the actual proposal. List decisions with recommendations and separately identify claims rechecked against HEAD, unverified claims and overstated claims.'),
-    ('   **Merged/deployed is not accepted — ask per workstream instead of bundling it into S1.** A', '   **Merged/deployed is not accepted — ask per workstream rather than bundling sign-offs.** A'),
-    ("   2. Write one shared **worker brief** in scratch (start from\n      `templates/lifecycle-migration-worker-brief.md`): required reading (convention prompt, approved\n      proposal, path map, inventories as leads), the owner's rulings verbatim-in-substance, the", '   2. Write one shared **worker brief** in scratch (start from\n      `templates/lifecycle-migration-worker-brief.md`): the lead supplies this bundled convention, the approved proposal, the generated path map and inventories as leads; include rulings in substance, the'),
-    ("   4. Split by area: docs tiers (2–3 workers), decisions + implementation tier + docs README, all\n      forge topics, all horizon topics, lore in 2 subject groups. A worker that removes a passage\n      from docs *reports* its destination rather than writing into another worker's area; the\n      lead routes those reports afterwards.\n   5. While workers run, the lead does only non-dependent work: AGENTS.md/README/IDEA edits,\n      `.gdignore` files, helper relocation with its own banner/usage line fixed. Defer deleting\n      the old source folders and rewriting code comments until every worker has reported (their\n      targets depend on final lore/forge paths).", '   4. Partition workers by the actual tree and disjoint write ownership. Route reports of passages moved across boundaries through the lead.\n   5. The lead handles only independent work in shared root files that actually exist. Defer deleting old sources and rewriting dependent references until workers report.'),
-])
-PATCHES.setdefault(S + 'references/multi-round-reviewer-handoff.md', []).extend([
-    ("1. **Compare timestamps before defending anything** — `stat -c '%y %n'` on the archive and on the\n   files it should contain, then `unzip -l` (or `tar -tvf`) to confirm the newest document is\n   actually inside it. The archive's mtime later than the file's is the cheapest proof that the\n   reviewer is behind.", '1. **Treat timestamps and archive listings as clues, not proof.** Inspect the archive and compare the actual delivered member with the intended source by bytes or hash before claiming which copy is stale.'),
-    ('Rounds of review produce versioned siblings: a current `plan.md` beside\n`plan-v1-superseded.md`, `plan-r2-superseded.md`, `plan-r3-superseded.md`, and more than one\n`README.md`. **A folder that requires the owner to know which file is current has failed as a\ndeliverable**, even when every file is individually correct — they are asking *us* which one to\nsend, and the answer "the one whose name has no suffix" is not something the folder should leave\nto a coin flip. Worse, the superseded versions are not harmless: each is a coherent plan that\nrecommends something the later rounds disproved, so opening the wrong one actively misleads the\nimplementer.', 'For example, a fictional folder may contain current `review-plan.md` and prior `review-plan-old.md`. Identify the current handoff explicitly; an older coherent plan can otherwise mislead its reader.'),
-    ('- **Banner every superseded file at the top, including every superseded README.** A stale\n  `README-v2-superseded.md` is the most dangerous sibling in the set, because it is a live-looking\n  entry point that a reader reaches by pattern-matching on "README"; without a banner it reads as\n  current. Say plainly which file supersedes it.', '- **Banner every superseded file**, including prior READMEs, and name its replacement.'),
-    ('Before reporting the deliverable as handed over, confirm the artefact the reviewer will open was\nrebuilt after your last edit and contains it. A closing "ready for hand-over" is a claim about a\nspecific file\'s contents at a specific moment, and it is checkable: list the archive, check the\nnewest document is inside, and compare mtimes. Reporting the folder\'s file list without that check\ncan lead to review of a stale copy.', 'Before reporting handover, verify the actual delivered member against the intended source by content or hash after the last edit. Timestamps and archive listings are clues, not proof that the correct content was delivered.'),
-])
-PATCHES.setdefault(S + 'references/owner-backlog-intake.md', []).extend([
-    ('6. When the owner asks to "see what else can be combined", grep the horizon tree for the\n   item\'s keywords (the actions, phases and widgets it touches) and read each hit\'s header.\n   Put the matches in a "fits with this" table — item link plus one clause on *why* it\n   combines (same window, same constraint, named as a candidate cause) — and say which part\n   changes no rule and could ship alone first, offering it as a separate decision.', '6. When asked to consolidate backlog entries, compare dependencies and related work, explain the proposed grouping, and note which changes can ship independently.'),
-    ('6. Delete the folder with `git rm -r -q <path>`. Never use `rm -rf`, which the subagent\n   approval gate auto-denies.', '6. For tracked files, prefer path-scoped `git rm` when removal is authorized; follow the current environment’s approval rules for destructive operations.'),
-])
-PATCHES.setdefault(S + 'references/root-doc-consolidation.md', []).extend([
-    ('- Leave standard project files in the root: `README.md`, `CHANGELOG.md`, and any file the user\n  names as not-in-scope (e.g. an `IDEA.md` the assistant platform itself authored). These are not\n  "stray planning docs" even though they are markdown in the root — do not move them.', '- Leave standard root documents and any paths the user explicitly marks out of scope in place.'),
-    ('Two outcomes per file:\n- **Done / superseded** — every claim checks out, or a later authoritative doc (e.g. a CHANGELOG\n  release) already closed the work the playbook describes. Destination: `agent-docs/lore/`.', 'Two outcomes per file:\n- **Done / superseded** — source or acceptance evidence supports every claim. Use changelog claims only as leads to verify. Destination: `agent-docs/lore/`.'),
-    ('Leave the rest of the file byte-identical — this is the same rule as "an analysis folder is a\nrecord of what was true; never rewrite it to claim your work" above, applied to a doc that is\nbeing archived rather than one describing in-flight work.', 'Leave the rest byte-identical; see the analysis baseline section in `../SKILL.md`.'),
-    ('never rewrite the body.** Other documents routinely cite `file:line` into a lore doc\'s *original*\nbody (a later audit saying "this contradicts claim at line 140"); inserting or removing lines\nabove that point shifts every such citation silently. Put the new status as a table at the very', 'never rewrite the body.** Other documents may cite original `file:line` locations; inserting or removing lines shifts those citations. Put the new status as a table at the very'),
-])
-PATCHES.setdefault(S + 'references/surveying-existing-analysis.md', []).extend([
-    ('A survey request — *"look in agent-docs for anything about X, tell me if you find\nanything"* — is not a request for a file listing. It is a question about whether work\nexists that answers X. A folder-per-bullet answer makes the user do the joining; do\nthe joining and report **what each folder concludes and whether it has been\nimplemented**.', 'A survey locates existing analysis on a topic and checks its current implementation status. Report each folder’s conclusions and whether its work has been implemented, not just a file listing.'),
-    ("**Scope every grep to the repository.** A recursive search of the agent's own state\ndirectory is orders of magnitude larger than the repo and will time out; the repo's\nuntracked-file list answers the question in one command. Pair it with a\n`session_search` on the topic keyword when you need the other agent's own account of the\nwork — the session index holds their reasoning, the repo only its conclusions.", 'Start the search in the repository. Broaden it only when relevant evidence is elsewhere and accessible; use an available session index if needed to find another agent’s account.'),
-])
-PATCHES.setdefault(S + 'scripts/lint_docs_lifecycle.py', []).extend([
-    ('"""Lint docs/ and agent-docs/ against the docs-lifecycle convention, and resolve every link.', '"""Lint docs/ and agent-docs/ against the docs-lifecycle convention.'),
-    ('relative links and heading anchors resolve, no link from docs/ into agent-docs/.', 'inline text links and heading anchors resolve; no link from docs/ into agent-docs/. Reference-style links and image paths are not checked.'),
-])
-PATCHES.setdefault(S + 'templates/lifecycle-migration-worker-brief.md', []).extend([
-    ('- the convention: `<convention-path>` (all of it);\n- the approved proposal: `<approved-proposal-path>`;\n- `path-map.md` in this folder (old path at `<baseline-sha>` → new path).', '- the bundled convention: `../references/docs-lifecycle-convention.md`;\n- the approved proposal supplied by the lead: `<approved-proposal-path>`;\n- the generated path map supplied by the lead: `<path-map-path>`.'),
-    ('- Exact `Status` literals: docs/ `current` (decision records add their own decision-status field);\n  agent-docs `lore` | `forge: active` | `forge: paused` | `horizon: deferred` | `horizon: idea`.', '- Exact `Status` literals: docs/ `current` (decision records add their own decision-status field);\n  agent-docs `lore` | `forge: active` | `forge: paused` | `forge: blocked` | `horizon: deferred` | `horizon: idea`.\n- Tier indexes omit Sign-off; omit Status where no lifecycle state applies. Consult the bundled convention for details.'),
-])
-PATCHES[S + 'SKILL.md'].extend([
-    ('do not truncate IDs.\n```\n\nRecord that', 'do not truncate IDs.\n\nRecord that'),
-    ('report unresolved disagreements.\n- **Know whose branch', 'report unresolved disagreements.\n\n- **Know whose branch'),
-])
-PATCHES[S + 'references/docs-lifecycle-convention.md'].append(
-    ('topic indexes, folder size, duplicate names, links + anchors, no docs→agent-docs link).', 'topic indexes, folder size, duplicate names, inline text links + anchors, no docs→agent-docs link; reference-style links and image paths require separate checks).')
-)
+# The project-specific theme example (moved here from design-before-implementation) stays out.
+PATCHES.setdefault('agent-docs-progress-notes/references/staged-implementation-workflow.md', []).append(
+    ('SPAN', '## Successful ', 'there when drafting a design doc.', ''))
 
-# Third-round handoff corrections.
-PATCHES[S + 'templates/lifecycle-migration-worker-brief.md'].extend([
-    ('the bundled convention: `../references/docs-lifecycle-convention.md`;', 'the convention at the exact installed path supplied by the lead: `<convention-path>`, or the attached convention;'),
-    ('- Mechanical renames and decision splits are already done (see path map). Old `agent-docs/*`\n  source folders still exist; treat them as read-only.', '- Mechanical renames and decision splits may already have moved old sources. Use the recorded baseline and path map to read originals; treat remaining sources as read-only.'),
-    ('- Run your own link check early and again before your final answer; a run cut off by the\n  iteration cap leaves unverified last edits.', '- Run the lead-supplied checker using its supplied path and invocation early and after the last edit; separately verify links outside its documented coverage.'),
+# Pointers to files that do not ship (consolidation 2026-12-14): the CI4 rewrite reference and the
+# project-specific theme example.
+PATCHES.setdefault('agent-docs-progress-notes/SKILL.md', []).extend([
+    ('RE', r'- [^\n]*: see references/ci4-staged-development\.md(?:#[\w-]+)?\n', '', 15),
+    ('RE', r'- `references/ci4-staged-development\.md`[^\n]*\n', '', 1),
+    ('RE', r'- Successful Explorer\'s Craft theme implementation \(Phase 4 final\): see references/staged-implementation-workflow\.md(?:#[\w-]+)?\n', '', 1),
 ])

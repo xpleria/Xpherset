@@ -5,7 +5,7 @@ PATCHES = {
         ('description: "Use when working in the owner\'s agent crew. Roles, messages."',
          'description: "Use when coordinating an agent crew. Roles, delegation and messages."'),
         ('SPAN', '# Agent crew',
-         'uses the old backend until the next session or compaction; check the model a subagent reports.',
+         '[references/independent-drafts-and-send-types.md](references/independent-drafts-and-send-types.md).',
          '''# Agent crew
 
 A crew is a configurable group of agents coordinated by an Orchestrator. The project
@@ -285,3 +285,15 @@ and stop rules locally. Light work can proceed alongside a slot when it cannot a
 }
 
 PATCHES.setdefault('agent-crew/SKILL.md', []).extend([('SPAN', 'start, and verify that the workload and any child jobs using the reserved resource have', 'record workload and competing load, and rerun contaminated or invalid measurements.', 'start. Verify the workload and its resource-using children have stopped, then release the slot before beginning analysis. Relay holds and releases to affected agents. Archive fixed-name outputs between phases, validate readiness, record workload and competing load, and rerun contaminated or invalid measurements.')])
+
+# Consolidation 2026-12-14: these references hold SKILL.md sections the public rewrite above
+# already covers in portable form.
+EXCLUDE = {
+    'agent-crew/references/implementer-working-rules.md': 'covered by the portable rewrite of SKILL.md (Implementer working rules)',
+    'agent-crew/references/pitfalls.md': "installation-specific pitfalls; the portable rewrite of SKILL.md covers the general ones",
+}
+
+# Consolidation moved the installation-specific thread, binding and crew_send rules into this
+# reference; the portable rewrite of SKILL.md covers them in general form.
+PATCHES.setdefault('agent-crew/references/independent-drafts-and-send-types.md', []).append(
+    ('RE', r'\n## Threads and projects\n[\s\S]*\Z', '\n', 1))

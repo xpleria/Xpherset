@@ -1,8 +1,8 @@
 ---
 classification: [ATTN-PUBLIC]
 name: docs-hub-alignment-migration
-description: "Use when bootstrapping or aligning repo docs to the hub."
-version: 1.1.0
+description: "Use when aligning an existing repo's docs to the hub."
+version: 1.1.1
 author: Hermes Agent
 license: MIT
 platforms: [windows, linux, macos]
@@ -61,14 +61,15 @@ inconsistencies for an owner decision rather than silently working around them.
 
 Follow `project-setup/40-bootstrap-checklist.md` and the hub templates; use an existing
 hub-aligned repo as an example where helpful. Record verified facts only, mark planned
-areas as planned and do not invent work or empty tiers. See
-[bootstrap guidance](references/new-project-bootstrap.md).
+areas as planned and do not invent work or empty tiers. Read `references/new-project-bootstrap.md` in skill
+`docs-new-project-bootstrap` before you start.
 
 ## Defining features before implementation
 
 Apply the same read-only analysis, owner-decision gate, settled-decisions file and
 single-writer sequence. Keep proposals separate from accepted facts and verify source
-traceability. See [feature definition](references/feature-definition-orchestration.md).
+traceability. Read `references/feature-definition-orchestration.md` in skill
+`design-before-implementation` before you start.
 
 ## Aligning a project with uncommitted work
 

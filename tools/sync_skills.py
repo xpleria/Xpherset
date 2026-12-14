@@ -29,6 +29,7 @@ STAGE_BASE = ROOT / '.local' / 'skills-stage'
 DEST = ROOT / 'skills'
 PATCHES_DIR = Path(__file__).with_name('skill_patches')
 CLASSIFICATION = 'classification: [ATTN-PUBLIC]'
+POINTER_ANCHOR = re.compile(r'((?<![\w/.-])references/[\w.-]+\.md)#[\w-]+')
 SKIP_PARTS = {'__pycache__', 'logs', 'state', '.git', '.archive'}
 SKIP_SUFFIX = {'.pyc', '.pyo', '.log', '.env', '.pem', '.key', '.db', '.sqlite'}
 SKIP_NAMES = {'auth.json', 'config.yaml', '.env', '.DS_Store', 'MERGE-NOTES.md'}
@@ -50,14 +51,26 @@ SKILLS = [
     ('design-before-implementation', 'default', 'software-development', 'software-development'),
     ('derived-spec-documentation', 'senior-developer', 'software-development', 'software-development'),
     ('agent-docs-progress-notes', 'default', 'software-development', 'software-development'),
+    ('agent-docs-owner-decisions', 'default', 'software-development', 'software-development'),
+    ('agent-docs-audit', 'default', 'software-development', 'software-development'),
+    ('agent-docs-review-rounds', 'default', 'software-development', 'software-development'),
+    ('agent-docs-layout-convention', 'default', 'software-development', 'software-development'),
     ('reading-sources-for-model-docs', 'researcher', 'research', 'research'),
     ('git-push-and-verify', 'default', 'software-development', 'software-development'),
+    ('git-push-rejected-auth', 'default', 'software-development', 'software-development'),
+    ('git-ci-verification', 'default', 'software-development', 'software-development'),
+    ('git-branches-and-prs', 'default', 'software-development', 'software-development'),
+    ('git-remote-setup-migration', 'default', 'software-development', 'software-development'),
     ('safe-code-revert', 'default', 'software-development', 'software-development'),
     ('project-wide-rename', 'default', 'software-development', 'software-development'),
     ('proven-techniques-first', 'researcher', 'software-development', 'software-development'),
     ('codebase-assessment', 'default', 'software-development', 'software-development'),
+    ('plan-and-fix-verification', 'default', 'software-development', 'software-development'),
+    ('spec-conformance-audit', 'default', 'software-development', 'software-development'),
+    ('implementation-progress-check', 'default', 'software-development', 'software-development'),
     ('semver-release-prep', 'senior-developer', 'software-development', 'software-development'),
     ('docs-hub-alignment-migration', 'default', 'software-development', 'software-development'),
+    ('docs-new-project-bootstrap', 'default', 'software-development', 'software-development'),
 ]
 # Skills left out after the human read: name -> reason (docs/60-skills lists the same).
 FLAGGED = {
@@ -71,7 +84,7 @@ EXCLUDED_FILES = {
     'orchestrated-handoff-completion/references/raster-to-svg-icon.md': 'geometry and asset pipeline of one emblem',
     'orchestrated-handoff-completion/references/web-ui-redesign-implementation.md': 'one game UI redesign and its local test rig',
     'agent-docs-progress-notes/references/ci4-staged-development.md': "one rewrite's legacy API, database, content model and FTP deployment",
-    'codebase-assessment/references/external-source-adapter-inventory.md': 'private migration details recur throughout',
+    'spec-conformance-audit/references/external-source-adapter-inventory.md': 'private migration details recur throughout',
 }
 
 
@@ -203,6 +216,8 @@ def transform(text, relative, names, patches):
     for real, neutral in names.items():
         text = text.replace(real, neutral)
     text = apply_patches(text, patches.get(relative, []), relative)
+    # Read-pointers name the file only: heading slugs change when a public patch rewrites a heading.
+    text = POINTER_ANCHOR.sub(r'\1', text)
     if relative.endswith('.md'):
         text = add_classification(text, relative)
     return text

@@ -68,3 +68,35 @@ rather than closing a leak, and what it should wait for.
 ## Cross-link, do not merge
 
 Add reciprocal pointers to related notes only when both documents are within the authorized write scope.
+
+## Assessing one subsystem and shipping a documentation set
+
+Another distinct verb: **"see how X works, what files exist, what's not good, what can be improved /
+optimised / generalised / added — write the documentation in agent-docs."** No diff, no rules doc, no
+status claim, and usually **no spec for the subsystem yet** — often establishing that is the point.
+The deliverable is a folder of notes in the project's own agent-docs area, and the code is left
+exactly as found (receipt before and after, as everywhere).
+
+1. **Inventory before judging.** File table with line counts and roles, plus an ASCII data-flow
+   diagram. The diagram is what exposes the duplicate generator, the field nobody reads, and the
+   layer with no consumers — none of which are visible file-by-file.
+2. **Walk the implementation in execution order**, not file order, and verify each claimed
+   order-dependency against its call sites.
+3. **Measure, don't estimate.** Throwaway probes, written outside the repo, run against the real
+   subsystem. Every number in the notes comes from probe output quoted inline.
+4. **Label every claim Verified / Read / Render** so the reader can tell what a command proved from
+   what you concluded by reading.
+5. **Ship a "what is *not* wrong, measured" section**, and a "deliberately not proposed" section.
+   When the brief says "without being an overkill", arguing *against* frameworks is part of the
+   deliverable, not a hedge.
+
+Note shape, the Godot/GDScript probe recipe (including the native-path, format-string and
+one-armed-ternary traps that each produce a silently empty result), and the closing sequence are in
+`references/subsystem-assessment-and-doc-set.md`.
+
+**When the same owner then asks to evolve that subsystem into something bigger** — "we are going to
+turn the map generator into a world generator, design the direction first, don't implement yet" —
+this assessment becomes the `current/` baseline of a design set rather than the whole deliverable.
+That is a different mode with a different deliverable: `design-before-implementation` covers the
+status-by-prefix layout, the decisions log, and the phase gate. Carry the whole `current/` folder
+across unchanged and add scope notes rather than rewriting it.

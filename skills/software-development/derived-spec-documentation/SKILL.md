@@ -2,7 +2,7 @@
 classification: [ATTN-PUBLIC]
 name: derived-spec-documentation
 description: "Use when authoring derived docs. Preserve source authority."
-version: 1.0.0
+version: 1.1.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -103,6 +103,8 @@ target tree only within the user's authorized scope: which permitted files are r
 empty placeholders, and which are one-line stubs. Do not inspect adjacent documents unless
 they are within that scope or the user authorizes the broader review.
 
+For a factual asset catalogue, describe every in-scope asset, own or external, using the project's entry schema. Keep approval, library holding, on-disk import, and actual use separate; none proves the next. Describe what each asset shows well enough to select it without opening it. Record unknowns in the relevant fields, keep plans out of the catalogue, and leave publication to the assigned reviewer when the task is draft-only. Follow [asset catalogue verification](references/asset-catalogues.md) for the read-only workflow.
+
 Build the **valid section inventory** from the source's actual headings — this is the
 vocabulary you are allowed to cite from:
 
@@ -121,6 +123,8 @@ then development, then testing. A tier that is read top-down must never meet a c
 it is defined. Writing alphabetically means writing testing before the requirements it cites.
 
 Within a document, group by concern and keep the source's ordering, so a reader with the source open can follow along.
+
+When a research handoff feeds a fixed data contract, read the controlling plan section at the named revision before drafting the proposal (`git show <rev>:<path>` for a versioned plan). List the existing fields, identity and reference rules, and validation boundaries. Propose controlled tag values and optional fields within that shape, not a replacement schema. Distinguish research provenance, runtime eligibility, and owner acceptance; keep extra metadata outside a strict reader until approved. Treat the handoff as documentation, not permission to change game data or code.
 
 For an outline-first document, separate the high-level outline from detailed sections. Establish consistent heading numbering before filling sections, and renumber the outline, headings, and cross-references together when sections merge or split. Keep unapproved sections as placeholders; develop one requested section at a time, and add its detail only after the owner approves it.
 
@@ -323,6 +327,9 @@ them in the report rather than silently documenting around them or staging them.
   documented in the mapping file.
 
 ## References
+
+- `references/executable-doc-audits.md` — replay and verify CLI and template examples against production source.
+- `references/asset-catalogues.md` — read-only evidence and verification workflow for factual asset catalogues.
 
 - `scripts/verify_docs.py` — integrity checker for a derived doc tree: broken relative links,
   unresolvable source-section citations, ID gaps/duplicates/dangling references, empty files,

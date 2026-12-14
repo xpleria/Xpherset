@@ -2,7 +2,7 @@
 classification: [ATTN-PUBLIC]
 name: agent-crew
 description: "Use when coordinating an agent crew. Delegate and verify."
-version: 1.2.0
+version: 1.3.0
 metadata:
   hermes:
     tags: [crew, orchestrator, implementers, roles, delegation, discord, bots, inter-agent]
@@ -65,6 +65,13 @@ pause until capacity returns. Review work produced after a route change.
   exit codes, verify that results correspond to the current commit, and inspect named UI
   screenshots. Check relevant guards outside the changed directory too. Return defects to
   the implementer with evidence and reverify the fix before integration.
+- A pipe hides the exit status of the command before it: `cmd | tail` reports the status
+  of `tail`. For build, test and check runs capture the command's own status before any
+  pipe (`cmd > <scratch file> 2>&1; echo "EXIT $?"`) and count a run as passed only on
+  that status.
+- When a brief forbids opening logs or state, do not redirect a run's output into a file
+  you then read: the redirected file is itself the forbidden read. Have the run print its
+  summary to stdout and quote only that line.
 - Report completed work, evidence, remaining risks and decisions needed. Do not mark a
   task done merely because an agent stopped, acknowledged it or launched a job.
 
@@ -90,6 +97,10 @@ current processes, blockers, decisions, next action and anything not yet documen
 Confirm the new owner and worktree before the previous owner stops. Before retrying an
 uncertain send, inspect the recipient channel to avoid duplicate work. Drafts should
 use role names instead of live mention tokens that could wake unintended agents.
+A notice from a member whose report has already reached you needs no action or reply.
+After changing a gateway or routing setting, check the behaviour rather than trusting
+the configuration file: the intended agent answers in its thread and the others stay
+silent. Some settings refresh live and others need a restart; test which applies.
 
 ## Targeted notifications and safe points
 
@@ -109,6 +120,9 @@ untested work as such. Release holds promptly and notify the agents that can res
 - Read the project guide and task brief. Work only in the assigned tree and branch; name
   shared-file ownership before parallel work. Check existing worktrees and branches before
   creating another. Do not delete another agent's work or use an unauthorized checkout.
+- A gate or check that refuses a file for being outside the tree is a blocker. Send the
+  gate's exact output and the options to the tree's owner; only the owner, or the one
+  writer they assign, may copy the file in, because each tree has one writer.
 - Preserve both sides when resolving conflicts; inspect the merge result and index stages,
   verify the combined behavior and review staged changes before committing.
 - Treat a subagent's inventory or analysis as a draft. Verify claims, calculations and

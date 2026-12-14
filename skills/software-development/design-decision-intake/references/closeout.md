@@ -33,7 +33,7 @@ then one merge to `main`):
 
 1. Fan out one read-only audit run per group of three or four pages. Each reads all relevant pages
    (for cross-page conflicts) and the decisions file, and classifies **every** requirement ID:
-   OK (with decision ID) / CONFLICT (quote both sides) / UNSUPPORTED (adds a rule or number no
+   OK (with decision ID) / conflict (quote both sides) / UNSUPPORTED (adds a rule or number no
    decision has) / IMPRECISE (wording shifts the meaning) / DUPLICATE (other ID). It also lists
    MISSING decisions and checks naming, exclusions, links and stray forge/round IDs. Output: a
    report with a table per ID and exact proposed fixes. Tell it which superseded rows to read by

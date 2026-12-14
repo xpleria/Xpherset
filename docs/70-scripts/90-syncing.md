@@ -5,10 +5,10 @@ classification: [ATTN-PUBLIC]
 - **Scope:** How are `crew/` and `skills/` refreshed from the live setup?
 - **Keywords:** sync_crew, sync_skills, sanitise, include list, patches, gate
 - **Status:** current
-- **Updated:** 2026-12-13
+- **Updated:** 2026-12-14
 - **Sources:** `tools/sync_crew.py`, `tools/sync_crew_patches.py`, `tools/sync_skills.py`, `tools/skill_patches/`; [sanitise and gate](../90-development/20-sanitise-and-gate.md).
 
-Last verified on Hermes v1.0.2 (2026-12-13).
+Last verified: Hermes v1.0.2 source and a sync run, 2026-12-14.
 
 ## Usage
 
@@ -38,10 +38,10 @@ python tools/sync_crew.py [--hermes-home <DIR>] [--map <FILE>] [--dry-run]
 
 ## Skills (sync_skills.py)
 
-`tools/sync_skills.py` refreshes `skills/` from the live skill folders, the way `sync_crew.py` refreshes `crew/`. The live skills stay canonical; nothing in `skills/` is edited by hand.
+`tools/sync_skills.py` refreshes `skills/` from the merged shared skill library, and from the live skill folders for a skill the library does not hold, the way `sync_crew.py` refreshes `crew/`. The library and the live skills stay canonical; nothing in `skills/` is edited by hand.
 
 ```text
-python tools/sync_skills.py [--hermes-home <DIR>] [--map <FILE>] [--only <skill>] [--dry-run] [--stage-only]
+python tools/sync_skills.py [--hermes-home <DIR>] [--library <DIR> | --no-library] [--map <FILE>] [--only <skill>] [--dry-run] [--stage-only]
 ```
 
 - `--dry-run`: stages and compares, prints `new`, `changed`, `same` or `stale` per file, writes nothing, runs no gate. When the live skills have not changed since the last sync, every line is `same`.
@@ -50,7 +50,7 @@ python tools/sync_skills.py [--hermes-home <DIR>] [--map <FILE>] [--only <skill>
 
 How it works:
 
-1. `SKILLS` in the script is an explicit list of (name, source profile, live category, shipped category). The source is the most recently modified live copy, except `agent-crew`, which uses the default profile's canonical copy. Skills not on the list are never read.
+1. `SKILLS` in the script is an explicit list of (name, source profile, live category, shipped category). When the library (`--library`, default `LIBRARY_DEFAULT`, relative to the Hermes home) holds `<category>/<skill>/`, the skill is taken from there; otherwise from the source profile, the most recently modified live copy. Each run prints the source it used per skill. `MERGE-NOTES.md` is never copied. After the library moves to its permanent folder, change `LIBRARY_DEFAULT`. Skills not on the list are never read.
 2. Every file of a listed skill is copied except `__pycache__`, logs, state, hidden files, credential files and the files named in `EXCLUDED_FILES` or a patch module's `EXCLUDE`.
 3. Each file passes through `tools/sanitize/sanitize.py` (local map and built-in rules), then the local map's `[skill_names]` and `[names]` tables replace project, person and account names with neutral text.
 4. The named patches in `tools/skill_patches/<skill>.py` are applied: literal anchors, `SPAN` (drop or replace a passage between two anchors) and `RE` entries. Each declares how often it must match; a live change that moves an anchor stops the sync instead of passing unnoticed. These patches are the only intended differences from the live text. They were written after a human read of every file; a new or changed live skill needs the same read.

@@ -1,8 +1,8 @@
 PATCHES = {
     'proven-techniques-first/SKILL.md': [
         ('SPAN', '## Roles', '## 1 Frame the problem', '## Roles\n\nUse a researcher for breadth and an independent reviewer for fit where available. The task owner frames the problem, runs experiments, and records the result.\n\n## 1 Frame the problem'),
-        ('Follow the crew\'s delegation rules: the researcher verifies findings and owns the synthesis; use a Librarian for pointers into large sources or an Engineer for scripted extraction, not as the authority for a claim.', 'The researcher verifies findings and owns the synthesis; delegate source location or extraction as appropriate, but verify claims.'),
-        ('Analyst', 'reviewer', 3),
+        ('Follow crew delegation rules: the Researcher verifies findings and owns synthesis; use a Librarian for pointers into large sources or an Engineer for scripted extraction, not as the authority for a claim.', 'The researcher verifies findings and owns the synthesis; delegate source location or extraction as appropriate, but verify claims.'),
+        ('Analyst', 'reviewer', 4),
         ('people still choose jobs sensibly, goods still travel, a town still looks lived in', 'representative outcomes retain their intended meaning'),
         ('trips not counted, places not considered', 'events omitted or candidates not considered'),
         ('  cases (e.g. days with structural change) need a ruling from the coordinator or owner.', '  workloads miss it and need a ruling from the coordinator or owner.'),

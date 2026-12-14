@@ -2,7 +2,7 @@
 classification: [ATTN-PUBLIC]
 name: git-push-and-verify
 description: "Use when committing, pushing, or a push is rejected."
-version: 1.0.0
+version: 1.1.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -28,9 +28,31 @@ helper that silently used another account all look identical in the push output.
 
 1. **Stage deliberately, never with a blind `git add -A`.** Run `git status --short` first.
    - For a stage-only request, stop after verifying the index; do not commit or push. Review the complete tracked diff and read each untracked file (ordinary `git diff` omits untracked files). Run `git diff --check` before staging; use `git add -A` only when every current change has been reviewed and belongs to the authorized batch. After staging, verify the cached path list and `git diff --cached --check`, then compare remaining tracked and untracked changes with the authorized scope; unrelated work may legitimately remain. Refresh verification-status documentation before staging when tests or visual checks changed its truth.
+   - **Generated outputs from superseded iterations are not deliverables.** Overlays, scratch masks,
+     JSON and reports from an earlier method stay on disk after you replace them, and `git add <dir>`
+     sweeps them in. Stage the paths the current deliverable names, then compare
+     `git diff --cached --name-only` with that list before committing. Once committed, removing them
+     costs a second commit.
    - Any tool that ran during the session may have left a cache/build directory — a linter's
      `.phplint.cache/`, `build/`, `.phpunit.cache/`, `coverage/`. `git add -A` stages it. Unstage
-     (`git rm -r --cached <dir>`) and add a `.gitignore` line so it cannot recur.
+     (`git rm -r --cached <dir>`) and add a `.gitignore` line so it cannot recur. Running the repo's
+     own Python scripts leaves `__pycache__/` beside them the same way.
+   - **Ignore rules are per branch.** Generated data ignored by a line committed only on a spike
+     branch becomes plain untracked files the moment the worktree switches to a branch cut from
+     `main`, and `git add -A` stages all of it (hundreds of MB of maps, silently). After every branch
+     switch, re-read `git status --short` before staging, and stage explicit paths. A scripted commit
+     helper (`subprocess` running `git add -A`) is the same blind add: give it the path list.
+   - **Read `git show --stat HEAD` before every push** — including inside a scripted commit helper,
+     which should print the stat and stop rather than chain `commit && push`. If a wrong file already
+     went out on a branch nobody else has fetched, `git rm --cached` it, `git commit --amend`, and push
+     with a lease pinned to the bad commit (`--force-with-lease=<branch>:<bad sha>`); a force push needs
+     the owner's approval, and the report must say the bad commit was briefly public.
+   - **In an LFS repo a wrong push cannot be fully undone from git.** Files matching `.gitattributes`
+     LFS patterns (`*.png` and the like) are uploaded to the host's LFS store on push; a force push
+     removes the commit but the LFS objects stay on the storage quota until deleted in the host's
+     repository settings (owner action). Say that in the report with the size uploaded
+     (`git lfs ls-files -s <sha>` before the amend), and never rely on `.gitattributes` to keep
+     generated binaries out — only an ignore line does.
    - If an intended path is `MM` (staged and also modified in the worktree), inspect both
      `git diff -- <path>` and `git diff --cached -- <path>` before staging it. `git add <path>`
      stages the full worktree version and can silently include unrelated or concurrent edits;
@@ -52,6 +74,29 @@ helper that silently used another account all look identical in the push output.
    Prefer `git commit -F <file>` for multi-line messages so shell quoting cannot mangle them.
 3. **Resolve the destination before an authorized push.** Resolve every actual push URL and use an explicit source and destination ref.
 4. **Read back the exact destination ref from the same push URL.** Compare it with the intended source commit and report the result; a fetch URL or status cache is not proof.
+5. **When asked to commit and push after each step, make the read-back a gate.** Prefer editing only the current batch, especially when successive steps append to the same file. Finish its checks, commit, push, and record the verified remote SHA before starting the next batch; a series of local commits pushed at the end does not protect against interruption. Report checkpoint SHAs in order.
+
+## Safety snapshot of uncommitted work to a side branch
+
+When the topic branch's commit order must stay as planned (red before green) but uncommitted work must
+not be lost, push a snapshot without touching the index, worktree or branch:
+
+```bash
+IDX=<scratch>/wip.index; rm -f $IDX
+cp "$(git rev-parse --git-path index)" $IDX        # never .git/index: in a worktree .git is a file
+GIT_INDEX_FILE=$IDX git add -A <paths>
+T=$(GIT_INDEX_FILE=$IDX git write-tree); C=$(git commit-tree $T -p HEAD -m "WIP ... not for merge")
+git diff --stat HEAD $C | tail -3                   # must show only your changes
+git push origin $C:refs/heads/wip/<name>; git ls-remote origin wip/<name>
+```
+
+Check the diff stat before pushing: a temp index that started empty yields a tree missing almost the
+whole repo, and its commit looks fine in the push output. Keep the temp index in a native-path scratch
+dir (`/tmp` paths are not translated for native git on Windows). For later snapshots of the same work,
+pass `-p <previous snapshot sha>` instead of `-p HEAD`: the side branch then fast-forwards (no force
+push) and `git diff --stat <previous> <new>` shows exactly what changed since the last safety copy.
+
+See `references/snapshot-uncommitted-to-side-branch.md`. Snapshot publication requires authorization.
 
 ## Author identity is checked on push, not just credentials
 
@@ -61,6 +106,12 @@ before the first push of any branch:
 
 - Compare author and committer emails with the approved publishing identity locally for all intended commits and tags. Report only a redacted verdict.
 - The standard identity rewrite recipe applies only to unpublished commits, and requires approval. A public-history rewrite is a separate migration requiring explicit authorization and impact assessment. See `references/author-identity-rewrite.md`.
+- A force-push does not remove old commits from GitHub: they stay reachable by SHA, via `refs/pull/*`
+  and via Actions runs. Only deleting and recreating the repository removes them, so never promise
+  that a rewrite hides an address that was already published.
+- Only rewrite authorship on commits that are not yet published, and only after the owner agrees —
+  rewriting changes every hash in the range. Recipe and pitfalls (including the fast-export caution:
+  the sed is line-oriented and does not parse data blocks): `references/author-identity-rewrite.md`.
 - **New repo on GitHub: set the identity before the first commit**, so no rewrite is needed. Read the
   numeric id from `GET https://api.github.com/user` (`.id`) and run
   `git config user.email "<id>+<login>@users.noreply.github.com"` in that repo (repo-local, not global:
@@ -234,7 +285,18 @@ merge appear to carry files that were never committed.
   --name-only origin/main -- <dir>`, `git show origin/main:<path>`. A directory present on local `main`
   and absent from `origin/main` is then a stale-discovery artefact — not a deletion you should report.
 - **Branch from a verified base.** Inspect divergence and confirm the checked-out base before an authorized fast-forward; use `git merge --ff-only` rather than inferring safety from one count. Prefer an isolated worktree when appropriate.
+- **A docs-only branch off main in a large (LFS/game) repo, while your own worktree sits on another
+  branch:** don't switch the busy tree. Add a sparse worktree that checks out only the docs:
+  `git worktree add --no-checkout -b <branch> <path> origin/main`, then in it
+  `git sparse-checkout set --no-cone /agent-docs/ /AGENTS.md` and `git checkout`. It takes seconds
+  and pulls no LFS content. Publish with an explicit `git push -u origin <branch>`. After the merge,
+  `git worktree remove <path>` and `git branch -d <branch>` (local only; ask before deleting the remote).
 - **A branch created from a remote base may track that base.** A bare push in upstream-tracking modes can target the base branch; the default `simple` mode rejects mismatched branch names. Always name the destination explicitly, such as `git push -u origin <branch>`.
+  The same happens with `git worktree add <dir> <branch>` for a branch another agent created:
+  its local config may track `origin/main`. Run `git status -sb` in the new worktree first; if the
+  upstream is not `origin/<branch>`, push with `git push -u origin <branch>` to reset it. (Git's
+  default `push.default=simple` refuses the mismatched push, so nothing lands on main, but the
+  refusal is easy to miss in a quiet `-q` push.)
 - **Preserve existing work when changing bases.** Commits remain on their old branch even if absent from the new base. Prefer a separate worktree and never reset a dirty checkout for convenience. A deleted branch’s commits may be recoverable from a retained reflog or object before expiration and garbage collection; recovery is not guaranteed.
 - **Pushing a detached HEAD to a new remote branch needs the full ref:**
   `git push origin HEAD:refs/heads/<branch>`; `HEAD:<branch>` fails with "not a full refname" when the

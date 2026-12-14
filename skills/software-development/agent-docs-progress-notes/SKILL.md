@@ -2,7 +2,7 @@
 classification: [ATTN-PUBLIC]
 name: agent-docs-progress-notes
 description: "Use when documenting work in a project's agent-docs folder."
-version: 1.0.0
+version: 1.1.0
 author: Hermes Agent
 license: MIT
 platforms: [windows, linux, macos]

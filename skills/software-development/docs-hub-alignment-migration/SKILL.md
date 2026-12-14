@@ -2,7 +2,7 @@
 classification: [ATTN-PUBLIC]
 name: docs-hub-alignment-migration
 description: "Use when bootstrapping or aligning repo docs to the hub."
-version: 1.0.0
+version: 1.1.0
 author: Hermes Agent
 license: MIT
 platforms: [windows, linux, macos]

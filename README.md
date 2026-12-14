@@ -6,14 +6,17 @@ Xpherset documents a working Hermes Agent setup so that others can rebuild it: p
 
 ## Status
 
+Public since 2026-12-13. Last verified: Hermes v1.0.2 source, 2026-12-14.
+
 Complete (settled documentation in [docs/](docs/README.md)):
 - Setup: bootstrap, Hermes only, Hermes + Discord in detail, multi-profile crew.
 - Profiles and config, crew communication, operations, cost and quota, model selection (provider-agnostic advice and general local-model lessons), known pitfalls.
 - Crew scripts: sanitised copies in [crew/](crew/README.md) with tests, synced from a live setup by `tools/sync_crew.py`; documented in [docs/70-scripts](docs/70-scripts/00-scripts-index.md).
 - Development: repository layout, sanitise and gate, versioning, public-release review, information classification.
+- Skills: 18 sanitised copies of the owner's own skills in [skills/](skills/README.md), synced from a live setup by `tools/sync_skills.py`; documented in [docs/60-skills](docs/60-skills/00-skills-index.md), including the [shared skill library](docs/60-skills/20-shared-skill-library.md) and [how Hermes learns skills](docs/60-skills/30-how-hermes-learns.md).
 
 In progress:
-- **Skills**: 18 sanitised copies of the owner's own skills in [skills/](skills/README.md), synced from a live setup by `tools/sync_skills.py`; documented in [docs/60-skills](docs/60-skills/00-skills-index.md).
+- **Skills re-sync**: the shipped copies are re-synced from the merged shared library after the live cutover (pending).
 - **Model constellations**: four role-to-model tables exist as **drafts** in [agent-docs/02-forge/02-model-constellations](agent-docs/02-forge/02-model-constellations/00-model-constellations-index.md). They are proposals, not recommendations, and move to `docs/85-model-constellations` only after owner sign-off (open item: media-service plans and rights).
 
 The work lifecycle (forge topics, evidence pages, progress) lives in [agent-docs/](agent-docs/README.md).

@@ -5,10 +5,10 @@ classification: [ATTN-PUBLIC]
 - **Scope:** Which skills ship in `skills/`, and how are they kept in sync with the live copies?
 - **Keywords:** skills, sanitised copy, sync_skills, catalogue
 - **Status:** current
-- **Updated:** 2026-12-13
+- **Updated:** 2026-12-14
 - **Sources:** `tools/sync_skills.py`, `tools/skill_patches/`; [skills docs](../docs/60-skills/00-skills-index.md).
 
-Last verified on Hermes v1.0.2 (2026-12-13).
+Last verified: Hermes v1.0.2, re-sync from the merged shared library, 2026-12-14.
 
 This folder holds **sanitised copies** of 18 skills from a live Hermes setup, grouped by category (`autonomous-ai-agents/`, `productivity/`, `research/`, `software-development/`). The live skills stay canonical. Nothing here is edited by hand: `tools/sync_skills.py` regenerates every file, so a manual edit is overwritten on the next sync.
 

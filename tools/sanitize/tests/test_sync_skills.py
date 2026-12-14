@@ -85,5 +85,22 @@ class ConfigTests(unittest.TestCase):
             self.assertEqual(sorted(sync.skill_files(root)), ['SKILL.md', 'references/r.md'])
 
 
+class LibraryTests(unittest.TestCase):
+    def test_library_preferred_and_merge_notes_skipped(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            lib = Path(temp) / 'lib'
+            skill = lib / 'cat' / 'demo'
+            (skill / 'references').mkdir(parents=True)
+            (skill / 'SKILL.md').write_text('x')
+            (skill / 'MERGE-NOTES.md').write_text('notes')
+            (skill / 'references' / 'r.md').write_text('x')
+            found = sync.library_dir(lib, 'cat', 'demo')
+            self.assertEqual(found, skill)
+            self.assertEqual(sorted(sync.skill_files(found)), ['SKILL.md', 'references/r.md'])
+            self.assertIsNone(sync.library_dir(lib, 'cat', 'other'))
+            self.assertIsNone(sync.library_dir(None, 'cat', 'demo'))
+
+
 if __name__ == '__main__':
     unittest.main()

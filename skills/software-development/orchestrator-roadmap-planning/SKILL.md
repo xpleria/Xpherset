@@ -2,6 +2,7 @@
 classification: [ATTN-PUBLIC]
 name: orchestrator-roadmap-planning
 description: Use when orchestrating a multi-release roadmap plan.
+version: 1.1.0
 ---
 
 # Orchestrator roadmap planning

@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Sync owner skills from the live Hermes home into skills/ through the sanitiser.
 
-The live skills stay canonical. For each entry in SKILLS (name, source role, live
-category, shipped category) every file of the skill directory is copied through
+The merged shared library is canonical where it has the skill: <library>/<category>/<name>/
+(--library, default LIBRARY_DEFAULT below, relative to the Hermes home). A skill the library
+does not hold comes from the live profile folder named in SKILLS, as before. For each entry in
+SKILLS (name, source role, live category, shipped category) every file of the skill directory
+is copied through
 tools/sanitize/sanitize.py into a staging folder, then transformed in this order:
 the local map's [skill_names] and [names] tables (real name -> neutral text), the named
 patches in tools/skill_patches/*.py (an anchor must match as declared, or the sync
@@ -28,7 +31,10 @@ PATCHES_DIR = Path(__file__).with_name('skill_patches')
 CLASSIFICATION = 'classification: [ATTN-PUBLIC]'
 SKIP_PARTS = {'__pycache__', 'logs', 'state', '.git', '.archive'}
 SKIP_SUFFIX = {'.pyc', '.pyo', '.log', '.env', '.pem', '.key', '.db', '.sqlite'}
-SKIP_NAMES = {'auth.json', 'config.yaml', '.env', '.DS_Store'}
+SKIP_NAMES = {'auth.json', 'config.yaml', '.env', '.DS_Store', 'MERGE-NOTES.md'}
+# Where the merged library lives, relative to the Hermes home. After the skills cutover this
+# becomes ('crew-skills',): a one-line change.
+LIBRARY_DEFAULT = ('crew', 'staging', 'crew-skills-merge', 'out')
 
 # (name, source role, live category folder ('' = skills root), shipped category)
 # Source role = the profile whose copy is the most recently modified one; 'default' is the
@@ -121,6 +127,14 @@ def source_dir(home, role, category, name):
     return base / category / name if category else base / name
 
 
+def library_dir(library, category, name):
+    """<library>/<category>/<name> when the merged library holds that skill, else None."""
+    if library is None:
+        return None
+    candidate = Path(library) / category / name
+    return candidate if (candidate / 'SKILL.md').is_file() else None
+
+
 def skill_files(directory):
     found = []
     for path in sorted(directory.rglob('*')):
@@ -207,12 +221,15 @@ def stage_file(source, target, map_path):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--hermes-home', help='Hermes home (default: $HERMES_HOME, else the per-OS location)')
+    parser.add_argument('--library', default=None, help='merged skill library (default: <hermes-home>/' + '/'.join(LIBRARY_DEFAULT) + '); skills it lacks come from the live profile folders')
+    parser.add_argument('--no-library', action='store_true', help='ignore the library; use the live profile folders only')
     parser.add_argument('--map', default=None, help='sanitise map (default: .local/sanitize-map.toml)')
     parser.add_argument('--dry-run', action='store_true', help='list changes; write nothing into skills/')
     parser.add_argument('--only', action='append', help='sync only this skill name (repeatable)')
     parser.add_argument('--stage-only', action='store_true', help='leave the staged result in .local/skills-stage[-<skill>]')
     args = parser.parse_args(argv)
     home = Path(args.hermes_home) if args.hermes_home else default_home()
+    library = None if args.no_library else (Path(args.library) if args.library else home.joinpath(*LIBRARY_DEFAULT))
     patches = load_patches()
     names = load_names(args.map)
     stage = STAGE_BASE if not args.only else STAGE_BASE.with_name(STAGE_BASE.name + '-' + '+'.join(args.only))
@@ -220,13 +237,19 @@ def main(argv=None):
         shutil.rmtree(stage)
     changes = []
     shipped = []
+    sources = {}
     for name, role, live_category, category in SKILLS:
         if args.only and name not in args.only:
             continue
-        directory = source_dir(home, role, live_category, name)
+        directory = library_dir(library, live_category, name)
+        origin = 'library'
+        if directory is None:
+            directory = source_dir(home, role, live_category, name)
+            origin = role
         if not (directory / 'SKILL.md').is_file():
             print(f'missing in live copy: {role}/{live_category}/{name}')
             return 1
+        sources[name] = origin
         for relative in skill_files(directory):
             target = stage / category / name / relative
             stage_file(directory / relative, target, args.map)
@@ -257,6 +280,8 @@ def main(argv=None):
                     changes.append(('stale', rel))
     for state, rel in changes:
         print(f'{state:8} skills/{rel}')
+    for name in sources:
+        print(f'source   {name}: {sources[name]}')
     pending = [(s, r) for s, r in changes if s != 'same']
     if args.dry_run or args.stage_only:
         print(f'{"dry run" if args.dry_run else "staged"}: {len(pending)} file(s) differ; gate not run')

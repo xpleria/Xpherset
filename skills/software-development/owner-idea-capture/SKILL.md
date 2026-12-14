@@ -2,6 +2,7 @@
 classification: [ATTN-PUBLIC]
 name: owner-idea-capture
 description: Use when capturing owner feature ideas into a grouped doc.
+version: 1.1.0
 ---
 
 # Owner idea capture

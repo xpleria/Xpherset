@@ -2,7 +2,7 @@
 classification: [ATTN-PUBLIC]
 name: codebase-assessment
 description: "Audit a codebase or a migration diff for defects and debt."
-version: 1.0.0
+version: 1.1.0
 author: Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]

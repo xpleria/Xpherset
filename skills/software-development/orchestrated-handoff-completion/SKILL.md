@@ -2,6 +2,7 @@
 classification: [ATTN-PUBLIC]
 name: orchestrated-handoff-completion
 description: Use when told to orchestrate project work via subagents.
+version: 1.1.0
 ---
 
 # Orchestrated handoff completion

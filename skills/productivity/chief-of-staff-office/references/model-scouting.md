@@ -16,4 +16,4 @@ Choose a weights directory with sufficient free space and select a consistent ru
 
 ## Long maintenance jobs
 
-Book a configured maintenance window with a hard cutoff and a follow-up report. Check for conflicting workloads before starting. Ensure the chosen scheduler's timeout and process-lifecycle behavior support the run; if a detached hand-off is necessary, use a tested launcher and verify it started. Record completion, exit status and logs; investigate a missing completion marker before rebooking.
+Book a configured maintenance window with a hard cutoff and a follow-up report. Check for conflicting workloads before starting. Ensure the chosen scheduler's timeout and process-lifecycle behavior support the run; if a detached hand-off is necessary, use a tested launcher and verify it started. Record completion, exit status and logs; investigate a missing completion marker before rebooking. Better: read the log a minute after the start and confirm the first results are there.
